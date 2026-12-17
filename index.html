@@ -1,0 +1,2891 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فست | FAST - بازارچه هوشمند معرفی و فروش سریع کالا</title>
+
+  <!-- فونت وزیرمتن از گوگل فونت -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'sans-serif'],
+          },
+          colors: {
+            fast: {
+              50: '#fff1f2',
+              100: '#ffe4e6',
+              200: '#fecdd3',
+              500: '#EF394E',
+              600: '#dc263d',
+              700: '#be123c',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: #f8fafc;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade { animation: fadeSlide 0.25s ease-out forwards; }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.25); }
+    }
+    .live-dot { animation: pulseDot 1.6s infinite; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- هدر عمومی (فقط برند فست، ویترین بازارچه و پنل فروشندگان - بدون دکمه ادمین) -->
+  <!-- ===================================================================== -->
+  <header id="public-header" class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <!-- لوگوی فست (۵ بار کلیک در ۳ ثانیه -> باز شدن ورود مخفی ادمین) -->
+      <div id="fast-logo-trigger" onclick="handleLogoSecretClick()" class="flex items-center gap-2.5 cursor-pointer select-none group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#EF394E] to-rose-700 text-white flex items-center justify-center shadow-md shadow-rose-500/20 group-active:scale-95 transition-transform">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-black text-lg sm:text-xl tracking-tight text-slate-900">فست</span>
+            <span class="text-[11px] font-black tracking-wider text-[#EF394E] bg-rose-50 px-1.5 py-0.5 rounded-md border border-rose-100">FAST</span>
+          </div>
+          <p class="text-[11px] text-slate-500 leading-none mt-0.5">بازارچه معرفی و فروش سریع</p>
+        </div>
+      </div>
+
+      <!-- ناوبری دسکتاپ (فقط ۲ تب عمومی) -->
+      <nav class="hidden md:flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/80">
+        <button onclick="switchPublicTab('buyer')" id="tab-desktop-buyer" class="px-5 py-2 rounded-lg text-sm font-bold transition-all flex items-center gap-2">
+          <span>🛍️</span> ویترین بازارچه
+        </button>
+        <button onclick="switchPublicTab('seller')" id="tab-desktop-seller" class="px-5 py-2 rounded-lg text-sm font-bold transition-all flex items-center gap-2">
+          <span>🚀</span> ثبت کالا و تبلیغ (فروشندگان)
+        </button>
+      </nav>
+
+      <!-- دکمه سریع ثبت کالا در موبایل -->
+      <button onclick="switchPublicTab('seller')" class="md:hidden px-3 py-2 rounded-xl bg-[#EF394E] text-white text-xs font-bold shadow-sm active:scale-95 transition-transform">
+        + ثبت کالا
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- محتوای اصلی                                                            -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 w-full">
+
+    <!-- ******************************************************************* -->
+    <!-- بخش ۱: ویترین بازارچه (BUYER STOREFRONT)                            -->
+    <!-- ******************************************************************* -->
+    <section id="view-buyer" class="max-w-7xl mx-auto px-4 py-5 pb-24 md:pb-10 space-y-5 animate-fade">
+      <!-- بنر هیرو -->
+      <div class="bg-gradient-to-l from-slate-900 via-slate-800 to-rose-950 rounded-2xl p-5 sm:p-7 text-white shadow-lg relative overflow-hidden">
+        <div class="absolute -left-10 -bottom-10 w-44 h-44 bg-[#EF394E]/20 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div class="max-w-2xl space-y-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-rose-200">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
+              انتشار هوشمند در شبکه تبلیغات دیجیتال فست
+            </div>
+            <h1 class="text-xl sm:text-2xl lg:text-3xl font-black leading-snug">
+              فست | معرفی سریع و خرید مطمئن کالاهای منتخب
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              کالاهای بررسی‌شده با آمار زنده بازدید و استقبال مشتریان. برای استعلام موجودی، ثبت نظر و خرید مستقیم با تضمین تیم فست، روی محصول دلخواه کلیک کنید.
+            </p>
+          </div>
+          <!-- باکس جستجو -->
+          <div class="w-full lg:w-96 shrink-0">
+            <div class="relative">
+              <input type="text" id="buyer-search" oninput="renderBuyerProducts()" placeholder="جستجوی نام کالا، مدل یا ویژگی..." class="w-full bg-white text-slate-900 placeholder-slate-400 rounded-xl py-3.5 pr-11 pl-4 text-sm shadow-md focus:outline-none focus:ring-2 focus:ring-[#EF394E]" />
+              <svg class="w-5 h-5 text-slate-400 absolute right-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- نوار فیلتر دسته‌بندی و مرتب‌سازی -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div id="buyer-category-chips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        <div class="flex items-center gap-2 shrink-0">
+          <label for="buyer-sort" class="text-xs font-semibold text-slate-500">مرتب‌سازی:</label>
+          <select id="buyer-sort" onchange="renderBuyerProducts()" class="bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-slate-700 outline-none focus:border-[#EF394E]">
+            <option value="newest">جدیدترین</option>
+            <option value="views">پربازدیدترین</option>
+            <option value="likes">محبوب‌ترین</option>
+            <option value="cheapest">ارزان‌ترین</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- شبکه کارت‌های محصولات -->
+      <div id="buyer-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5"></div>
+    </section>
+
+    <!-- ******************************************************************* -->
+    <!-- بخش ۲: پنل فروشندگان و ثبت تبلیغ (SELLER PORTAL)                    -->
+    <!-- ******************************************************************* -->
+    <section id="view-seller" class="hidden max-w-5xl mx-auto px-4 py-5 pb-24 md:pb-10 space-y-5 animate-fade">
+      <!-- زیرتب‌های پنل فروشندگان -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-1.5 flex items-center gap-1.5 shadow-sm">
+        <button onclick="switchSellerSubTab('submit')" id="stab-submit" class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all">
+          ➕ ثبت کالای جدید و سفارش معرفی
+        </button>
+        <button onclick="switchSellerSubTab('track')" id="stab-track" class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all">
+          📊 پیگیری کالاها و آمار تبلیغات من
+        </button>
+      </div>
+
+      <!-- زیرتب الف: فرم ثبت کالای جدید -->
+      <div id="seller-pane-submit" class="space-y-5">
+        <div class="bg-rose-50/80 border border-rose-200/80 rounded-2xl p-4 flex items-start gap-3">
+          <span class="text-xl shrink-0">⚡</span>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            کالای شما پس از بررسی توسط تیم <strong>فست</strong> در ویترین و <strong>شبکه تبلیغات دیجیتال فست</strong> منتشر شده و آمار لحظه‌ای بازدید، پسند و متقاضیان در همین پنل برای شما به‌روزرسانی می‌شود.
+          </p>
+        </div>
+
+        <form id="seller-submit-form" onsubmit="handleSellerSubmit(event)" class="space-y-5">
+          <!-- بخش اطلاعات کسب‌وکار -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h2 class="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-slate-100 flex items-center justify-center text-sm">🏪</span>
+                مشخصات کسب‌وکار و فروشنده
+              </h2>
+              <span class="text-[11px] text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full font-semibold">محرمانه نزد فست</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">نام فروشگاه / کسب‌وکار *</label>
+                <input type="text" id="s-shopName" required placeholder="مثلاً: بازرگانی تک‌کالا" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-[#EF394E] focus:ring-2 focus:ring-rose-100" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">نام و نام خانوادگی مسئول *</label>
+                <input type="text" id="s-managerName" required placeholder="مثلاً: رضا محمدی" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-[#EF394E] focus:ring-2 focus:ring-rose-100" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">شماره تماس (موبایل) *</label>
+                <input type="tel" id="s-phone" required dir="ltr" placeholder="09123456789" class="w-full text-right rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-[#EF394E] focus:ring-2 focus:ring-rose-100" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">شهر *</label>
+                <input type="text" id="s-city" required placeholder="مثلاً: تهران / شیراز" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-[#EF394E] focus:ring-2 focus:ring-rose-100" />
+              </div>
+            </div>
+          </div>
+
+          <!-- بخش مشخصات کالا -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <h2 class="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2 border-b border-slate-100 pb-3">
+              <span class="w-7 h-7 rounded-lg bg-slate-100 flex items-center justify-center text-sm">📦</span>
+              مشخصات و تصویر کالا
+            </h2>
+
+            <!-- آپلود عکس با فشرده‌سازی خودکار -->
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+              <label for="s-image-input" class="w-full sm:w-44 h-36 rounded-2xl border-2 border-dashed border-slate-300 hover:border-[#EF394E] bg-slate-50 hover:bg-rose-50/40 flex flex-col items-center justify-center cursor-pointer transition-colors overflow-hidden relative">
+                <img id="s-image-preview" class="hidden w-full h-full object-cover" alt="پیش‌نمایش" />
+                <div id="s-image-placeholder" class="text-center p-3">
+                  <div class="text-2xl mb-1">📷</div>
+                  <span class="text-xs font-bold text-slate-700 block">آپلود تصویر کالا</span>
+                  <span class="text-[10px] text-slate-400">دوربین یا گالری</span>
+                </div>
+              </label>
+              <input type="file" id="s-image-input" accept="image/*" class="hidden" onchange="handleSellerImageUpload(event)" />
+              <div class="text-xs text-slate-500 space-y-1">
+                <p id="s-image-status" class="font-semibold text-slate-700">هنوز تصویری انتخاب نشده است.</p>
+                <p>تصویر شما به صورت خودکار به سایز استاندارد (حداکثر ۹۰۰ پیکسل) بهینه‌سازی می‌شود.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">عنوان کالا *</label>
+                <input type="text" id="s-title" required placeholder="مثلاً: لپ‌تاپ مهندسی HP ZBook G6" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-[#EF394E] focus:ring-2 focus:ring-rose-100" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">دسته‌بندی *</label>
+                <select id="s-category" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white outline-none focus:border-[#EF394E]">
+                  <option value="کالای دیجیتال">کالای دیجیتال</option>
+                  <option value="لوازم خانگی">لوازم خانگی</option>
+                  <option value="خودرو و لوازم">خودرو و لوازم</option>
+                  <option value="پوشاک و مد">پوشاک و مد</option>
+                  <option value="املاک و خدمات">املاک و خدمات</option>
+                  <option value="سایر">سایر</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">قیمت پایه کالا (تومان) *</label>
+                <input type="number" id="s-basePrice" required min="1000" step="1000" placeholder="مثلاً: 28500000" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-[#EF394E] focus:ring-2 focus:ring-rose-100" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">توضیحات، ویژگی‌ها و شرایط تحویل *</label>
+                <textarea id="s-desc" required rows="3" placeholder="مشخصات فنی، رنگ، گارانتی، وضعیت نو یا کارکرده و سایر جزئیات..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-[#EF394E] focus:ring-2 focus:ring-rose-100"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- بخش انتخاب پکیج معرفی در شبکه دیجیتال فست -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <h2 class="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2 border-b border-slate-100 pb-3">
+              <span class="w-7 h-7 rounded-lg bg-rose-50 text-[#EF394E] flex items-center justify-center text-sm">📣</span>
+              انتخاب پکیج معرفی در شبکه دیجیتال فست
+            </h2>
+            <div id="ad-packages-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div>
+          </div>
+
+          <!-- دکمه ثبت نهایی -->
+          <div class="flex justify-end">
+            <button type="submit" id="btn-seller-submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#EF394E] hover:bg-rose-600 text-white font-extrabold text-sm shadow-lg shadow-rose-500/25 transition-all flex items-center justify-center gap-2">
+              <span>🚀</span> ثبت کالا و ارسال برای انتشار در شبکه فست
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- زیرتب ب: پیگیری کالاها و آمار تبلیغات من -->
+      <div id="seller-pane-track" class="hidden space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <div class="flex-1">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">شماره موبایل ثبت‌شده هنگام ارسال کالا:</label>
+            <input type="tel" id="track-phone-input" dir="ltr" placeholder="09123456789" class="w-full text-right rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-[#EF394E]" />
+          </div>
+          <button onclick="renderSellerTracking(true)" class="sm:mt-5 px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition-colors">
+            مشاهده آمار کالاها
+          </button>
+        </div>
+
+        <div id="seller-track-list" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ******************************************************************* -->
+    <!-- بخش ۳: پنل مخفی مدیریت مرکزی فست (HIDDEN ADMIN PANEL - FULL CRUD)  -->
+    <!-- ******************************************************************* -->
+    <section id="view-admin" class="hidden min-h-screen bg-slate-100 pb-12 animate-fade">
+      <!-- نوار بالای اختصاصی ادمین -->
+      <div class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-[#EF394E] flex items-center justify-center font-black text-white">⚡</div>
+            <div>
+              <h2 class="font-extrabold text-sm sm:text-base">پنل مدیریت مرکزی فست (نسخه هوشمند تلگرام)</h2>
+              <p class="text-[11px] text-slate-400">ارسال پاک برای انتشار، ارسال کامل پس از تایید، و رصد لحظه‌ای تمام رویدادها</p>
+            </div>
+          </div>
+          <button onclick="exitAdminPanel()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition-colors">
+            خروج از پنل ادمین ↩
+          </button>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+        <!-- ۴ کارت KPI بالای پنل ادمین -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <div class="text-xs text-slate-500 font-medium">تعداد کل کالاها</div>
+            <div class="flex items-end justify-between mt-2">
+              <span id="kpi-total" class="text-2xl font-black text-slate-900">0</span>
+              <span class="text-xl">📦</span>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-amber-200 shadow-sm">
+            <div class="text-xs text-amber-700 font-semibold">در انتظار تایید</div>
+            <div class="flex items-end justify-between mt-2">
+              <span id="kpi-pending" class="text-2xl font-black text-amber-600">0</span>
+              <span class="text-xl">⏳</span>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-rose-200 shadow-sm">
+            <div class="text-xs text-[#EF394E] font-semibold">سفارش‌های جدید</div>
+            <div class="flex items-end justify-between mt-2">
+              <span id="kpi-orders" class="text-2xl font-black text-[#EF394E]">0</span>
+              <span class="text-xl">🛒</span>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-emerald-200 shadow-sm">
+            <div class="text-xs text-emerald-700 font-semibold">نظرات / دیدگاه‌ها</div>
+            <div class="flex items-end justify-between mt-2">
+              <span id="kpi-comments" class="text-2xl font-black text-emerald-600">0</span>
+              <span class="text-xl">💬</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- زیرتب‌های پنل ادمین -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button onclick="switchAdminSubTab('products')" id="atab-products" class="shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all">
+            📦 مدیریت کالاها (تایید / ویرایش / حذف)
+          </button>
+          <button onclick="switchAdminSubTab('comments')" id="atab-comments" class="shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all">
+            💬 مدیریت نظرات و کامنت‌ها
+          </button>
+          <button onclick="switchAdminSubTab('orders')" id="atab-orders" class="shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all">
+            📩 سفارش‌ها و تایید فروش
+          </button>
+          <button onclick="switchAdminSubTab('settings')" id="atab-settings" class="shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all">
+            ⚙️ تنظیمات، رویدادهای تلگرام و دیتابیس
+          </button>
+        </div>
+
+        <!-- زیرتب ۱ ادمین: مدیریت کالاها و ویرایشگر آمار زنده -->
+        <div id="admin-pane-products" class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="setAdminProdFilter('all')" id="af-all" class="px-3.5 py-1.5 rounded-lg text-xs font-bold border">همه</button>
+              <button onclick="setAdminProdFilter('pending')" id="af-pending" class="px-3.5 py-1.5 rounded-lg text-xs font-bold border">در انتظار تایید</button>
+              <button onclick="setAdminProdFilter('published')" id="af-published" class="px-3.5 py-1.5 rounded-lg text-xs font-bold border">منتشر شده</button>
+              <button onclick="setAdminProdFilter('sold')" id="af-sold" class="px-3.5 py-1.5 rounded-lg text-xs font-bold border">فروخته شده</button>
+              <button onclick="setAdminProdFilter('rejected')" id="af-rejected" class="px-3.5 py-1.5 rounded-lg text-xs font-bold border">رد شده</button>
+            </div>
+            <button onclick="openAdminProductModal(null)" class="px-4 py-2 rounded-xl bg-[#EF394E] hover:bg-rose-600 text-white text-xs sm:text-sm font-extrabold shadow-sm transition-colors">
+              ➕ افزودن کالای جدید توسط ادمین
+            </button>
+          </div>
+          <div id="admin-products-list" class="space-y-4"></div>
+        </div>
+
+        <!-- زیرتب ۲ ادمین: مدیریت نظرات و کامنت‌ها -->
+        <div id="admin-pane-comments" class="hidden space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div class="text-xs sm:text-sm text-slate-600">
+              تمام <strong>کامنت‌ها و بازخوردهای مشتریان</strong> همزمان در اینجا ثبت و به تلگرام ارسال می‌شوند. می‌توانید آن‌ها را تایید، پاسخ، ویرایش یا حذف کنید.
+            </div>
+            <button onclick="openAdminCommentModal(null)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors shrink-0">
+              ➕ ثبت کامنت جدید
+            </button>
+          </div>
+          <div id="admin-comments-list" class="space-y-3"></div>
+        </div>
+
+        <!-- زیرتب ۳ ادمین: سفارش‌ها و استعلام خریداران -->
+        <div id="admin-pane-orders" class="hidden space-y-4">
+          <div class="bg-blue-50/80 border border-blue-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <p class="text-xs text-blue-900 leading-relaxed">
+              💡 هنگام ثبت سفارش توسط خریدار، اطلاعات تماس فروشنده و خریدار فقط در همین پنل ذخیره می‌شود. به محض زدن دکمه <strong>«✅ تایید سفارش و ارسال کامل به تلگرام»</strong> (یا تغییر وضعیت به «تایید شده» / «فروش موفق»)، عکس کالا + توضیحات + مشخصات کامل فروشنده و خریدار به تلگرام ارسال می‌گردد.
+            </p>
+            <button onclick="openAdminOrderModal(null)" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors shrink-0">
+              ➕ ثبت دستی سفارش جدید
+            </button>
+          </div>
+          <div id="admin-orders-list" class="space-y-4"></div>
+        </div>
+
+        <!-- زیرتب ۴ ادمین: تنظیمات اتصال، تلگرام، رویدادها، Firebase و پکیج‌ها -->
+        <div id="admin-pane-settings" class="hidden space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- بخش ۱: اتصال ربات تلگرام -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="font-bold text-slate-900 text-sm sm:text-base">✈️ اتصال ربات تلگرام (مرکز فرمان و گزارش‌ها)</h3>
+                <span class="text-[11px] bg-blue-50 text-blue-700 px-2.5 py-1 rounded-full font-bold">Bot API</span>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">توکن ربات (Bot Token)</label>
+                <div class="relative">
+                  <input type="password" id="cfg-tgToken" dir="ltr" placeholder="مثلاً: 123456789:ABCdefGHIjklMNO..." class="w-full rounded-xl border border-slate-300 pl-10 pr-3.5 py-2.5 text-xs font-mono outline-none focus:border-blue-500" />
+                  <button type="button" onclick="toggleTokenVisibility()" class="absolute left-2.5 top-2.5 text-slate-400 hover:text-slate-700 text-sm" title="نمایش/مخفی">👁️</button>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">شناسه چت ادمین (Admin Chat ID)</label>
+                <input type="text" id="cfg-tgChatId" dir="ltr" placeholder="مثلاً: 123456789 یا -100..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs font-mono outline-none focus:border-blue-500" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">آدرس API / پروکسی (Cloudflare Worker)</label>
+                <input type="text" id="cfg-tgApiBase" dir="ltr" placeholder="https://api.telegram.org" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs font-mono outline-none focus:border-blue-500" />
+                <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">
+                  برای عبور از فیلترینگ در ایران، می‌توانید آدرس Cloudflare Worker اختصاصی خود را جایگزین <span class="font-mono">https://api.telegram.org</span> کنید.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                <button onclick="verifyTelegramAndFetchChatId()" class="py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-colors">
+                  🔍 بررسی توکن و دریافت خودکار Chat ID
+                </button>
+                <button onclick="sendTestTelegram()" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors">
+                  📨 ارسال پیام تستی به تلگرام
+                </button>
+              </div>
+
+              <button onclick="saveTelegramConfig()" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors">
+                💾 ذخیره تنظیمات تلگرام و رویدادها
+              </button>
+
+              <div id="tg-diagnostic-box" class="hidden text-xs p-3.5 rounded-xl leading-relaxed border"></div>
+            </div>
+
+            <!-- بخش ۱.۵: کنترل هوشمند رویدادها و بازخوردهای ارسالی به تلگرام -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="font-bold text-slate-900 text-sm sm:text-base">🔔 مدیریت رویدادها و بازخوردهای تلگرام</h3>
+                <span class="text-[11px] bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full font-bold">رصد کامل</span>
+              </div>
+              <p class="text-xs text-slate-500 leading-relaxed">
+                مشخص کنید کدام اتفاقات و بازخوردهای برنامه به صورت خودکار به تلگرام ارسال شوند:
+              </p>
+
+              <div class="space-y-2.5 text-xs">
+                <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer">
+                  <input type="checkbox" id="tge-newProductClean" class="mt-0.5 w-4 h-4 accent-[#EF394E]" />
+                  <div>
+                    <div class="font-bold text-slate-800">📦 ثبت کالای جدید (نسخه پاک آماده انتشار)</div>
+                    <div class="text-[11px] text-slate-500">فقط عکس + عنوان + قیمت + توضیحات (بدون مشخصات فروشنده برای کپی مستقیم)</div>
+                  </div>
+                </label>
+
+                <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-emerald-50/60 border border-emerald-200/80 cursor-pointer">
+                  <input type="checkbox" id="tge-productApprovedFull" class="mt-0.5 w-4 h-4 accent-emerald-600" />
+                  <div>
+                    <div class="font-bold text-emerald-900">✅ تایید و انتشار کالا توسط ادمین (نسخه کامل)</div>
+                    <div class="text-[11px] text-emerald-700">ارسال مجدد عکس + توضیحات + اطلاعات کامل فروشنده و حاشیه سود</div>
+                  </div>
+                </label>
+
+                <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer">
+                  <input type="checkbox" id="tge-newOrderAlert" class="mt-0.5 w-4 h-4 accent-[#EF394E]" />
+                  <div>
+                    <div class="font-bold text-slate-800">🛒 اعلان ثبت سفارش جدید (محرمانه)</div>
+                    <div class="text-[11px] text-slate-500">اطلاع‌رسانی ثبت سفارش در تلگرام بدون افشای شماره تماس (مشخصات در پنل می‌ماند)</div>
+                  </div>
+                </label>
+
+                <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-emerald-50/60 border border-emerald-200/80 cursor-pointer">
+                  <input type="checkbox" id="tge-orderConfirmedFull" class="mt-0.5 w-4 h-4 accent-emerald-600" />
+                  <div>
+                    <div class="font-bold text-emerald-900">🤝 تایید سفارش توسط ادمین (نسخه کامل با عکس)</div>
+                    <div class="text-[11px] text-emerald-700">ارسال عکس کالا + توضیحات + مشخصات کامل فروشنده + مشخصات خریدار</div>
+                  </div>
+                </label>
+
+                <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer">
+                  <input type="checkbox" id="tge-newComment" class="mt-0.5 w-4 h-4 accent-[#EF394E]" />
+                  <div>
+                    <div class="font-bold text-slate-800">💬 نظرات و دیدگاه‌های کاربران</div>
+                    <div class="text-[11px] text-slate-500">ذخیره همزمان در پنل + ارسال فوری متن نظر و امتیاز به تلگرام</div>
+                  </div>
+                </label>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer">
+                    <input type="checkbox" id="tge-likes" class="w-4 h-4 accent-[#EF394E]" />
+                    <span class="font-bold text-slate-700">❤️ لایک / پسند کالاها</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer">
+                    <input type="checkbox" id="tge-views" class="w-4 h-4 accent-[#EF394E]" />
+                    <span class="font-bold text-slate-700">👁️ بازدید جزئیات کالا</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer">
+                    <input type="checkbox" id="tge-sellerTrack" class="w-4 h-4 accent-[#EF394E]" />
+                    <span class="font-bold text-slate-700">📊 پیگیری آمار توسط فروشنده</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 cursor-pointer">
+                    <input type="checkbox" id="tge-adminLogs" class="w-4 h-4 accent-[#EF394E]" />
+                    <span class="font-bold text-slate-700">🛠️ سایر تغییرات وضعیت و پاسخ‌ها</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- گزارش آخرین ارسال‌های تلگرام -->
+              <div class="border-t border-slate-100 pt-3 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-700">📋 گزارش آخرین ارسال‌ها به تلگرام</span>
+                  <button type="button" onclick="clearTelegramLogs()" class="text-[11px] text-rose-600 hover:underline font-semibold">پاک کردن گزارش</button>
+                </div>
+                <div id="tg-activity-log" class="max-h-36 overflow-y-auto bg-slate-900 text-slate-200 rounded-xl p-2.5 text-[11px] space-y-1 font-mono">
+                  <div class="text-slate-400">هنوز رویدادی ثبت نشده است.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- بخش ۲: همگام‌سازی ابری (Firebase Realtime Database REST) -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base">☁️ همگام‌سازی ابری (Firebase REST API)</h3>
+              <span class="text-[11px] bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full font-bold">آنلاین</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              آدرس دیتابیس Firebase Realtime شما برای همگام‌سازی آنلاین کالاها، نظرات، آمار زنده و سفارش‌ها بین تمام دستگاه‌ها و مشتریان.
+            </p>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">آدرس Firebase Realtime Database URL</label>
+              <input type="url" id="cfg-firebaseUrl" dir="ltr" placeholder="https://adstelegram-49ae3-default-rtdb.firebaseio.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs font-mono outline-none focus:border-amber-500" />
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="saveFirebaseConfig()" class="flex-1 py-2.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition-colors">
+                ذخیره آدرس دیتابیس
+              </button>
+              <button onclick="syncWithFirebase(true)" class="py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors">
+                🔄 همگام‌سازی دستی الآن
+              </button>
+              <button onclick="exportBackupJSON()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">
+                ⬇️ خروجی پشتیبان (JSON)
+              </button>
+              <label class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer flex items-center">
+                ⬆️ بازیابی فایل (JSON)
+                <input type="file" accept=".json" class="hidden" onchange="importBackupJSON(event)" />
+              </label>
+            </div>
+          </div>
+
+          <!-- بخش ۳: تنظیمات پکیج‌های تبلیغاتی و رمز ادمین -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base border-b border-slate-100 pb-3">💰 تنظیم تعرفه پکیج‌های تبلیغاتی و رمز عبور ادمین</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">پکیج پایه (تومان)</label>
+                <input type="number" id="cfg-pkg-basic" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold outline-none focus:border-[#EF394E]" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">پکیج ویژه (تومان)</label>
+                <input type="number" id="cfg-pkg-special" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold outline-none focus:border-[#EF394E]" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">پکیج VIP (تومان)</label>
+                <input type="number" id="cfg-pkg-vip" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold outline-none focus:border-[#EF394E]" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">رمز ورود ادمین</label>
+                <input type="text" id="cfg-adminPin" dir="ltr" class="w-full text-right rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold outline-none focus:border-[#EF394E]" />
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button onclick="savePackagesAndPin()" class="px-6 py-2.5 rounded-xl bg-[#EF394E] hover:bg-rose-600 text-white text-xs sm:text-sm font-bold transition-colors">
+                ذخیره تعرفه‌ها و رمز عبور
+              </button>
+            </div>
+          </div>
+
+          <!-- بخش ۴: پاکسازی عملیاتی داده‌ها (Danger Zone) -->
+          <div class="bg-rose-50/70 rounded-2xl border border-rose-200 p-5 shadow-sm space-y-3">
+            <h3 class="font-bold text-rose-800 text-sm sm:text-base">🧹 پاکسازی و مدیریت کلی داده‌ها (مخصوص شروع عملیاتی)</h3>
+            <p class="text-xs text-rose-700 leading-relaxed">
+              قبل از پاکسازی، حتماً از دکمه «خروجی پشتیبان (JSON)» یک نسخه ذخیره کنید. عملیات حذف در صورت تایید روی دیتابیس ابری (Firebase) نیز اعمال می‌شود.
+            </p>
+            <div class="flex flex-wrap gap-2.5 pt-1">
+              <button onclick="askBulkDelete('products')" class="px-4 py-2 rounded-xl bg-white hover:bg-rose-100 text-rose-700 border border-rose-300 text-xs font-bold">🗑️ حذف همه کالاها</button>
+              <button onclick="askBulkDelete('comments')" class="px-4 py-2 rounded-xl bg-white hover:bg-rose-100 text-rose-700 border border-rose-300 text-xs font-bold">🗑️ حذف همه کامنت‌ها</button>
+              <button onclick="askBulkDelete('orders')" class="px-4 py-2 rounded-xl bg-white hover:bg-rose-100 text-rose-700 border border-rose-300 text-xs font-bold">🗑️ حذف همه سفارش‌ها</button>
+              <button onclick="askBulkDelete('all')" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">⚠️ پاکسازی کامل برای شروع صفر</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- فوتر عمومی با نقطه مخفی ورود ادمین در گوشه پایین-چپ                   -->
+  <!-- ===================================================================== -->
+  <footer id="public-footer" class="bg-white border-t border-slate-200 py-5 pb-24 md:pb-6 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <p>© ۱۴۰۵ بازارچه هوشمند <strong>فست (FAST)</strong> — شبکه معرفی و فروش سریع کالا. تمامی حقوق محفوظ است.</p>
+      <div class="flex items-center gap-2">
+        <span>پشتیبانی و پیگیری سریع</span>
+        <button onclick="openAdminLoginModal()" title="مدیریت" class="w-4 h-4 rounded-full text-slate-300 hover:text-slate-500 flex items-center justify-center text-[10px] transition-colors">•</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- نوار ناوبری پایین موبایل (فقط ۲ تب عمومی)                             -->
+  <!-- ===================================================================== -->
+  <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 py-1.5 flex items-center gap-2 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+    <button onclick="switchPublicTab('buyer')" id="tab-mobile-buyer" class="flex-1 flex flex-col items-center py-1.5 rounded-xl text-xs font-bold transition-colors">
+      <span class="text-lg">🛍️</span>
+      <span>ویترین بازارچه</span>
+    </button>
+    <button onclick="switchPublicTab('seller')" id="tab-mobile-seller" class="flex-1 flex flex-col items-center py-1.5 rounded-xl text-xs font-bold transition-colors">
+      <span class="text-lg">🚀</span>
+      <span>ثبت کالا و تبلیغ</span>
+    </button>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- مودال جزئیات محصول (شامل بخش ثبت و نمایش نظرات مشتریان)               -->
+  <!-- ===================================================================== -->
+  <div id="product-detail-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl animate-fade">
+      <div class="sticky top-0 bg-white/95 backdrop-blur-sm border-b border-slate-100 px-5 py-3.5 flex items-center justify-between z-10">
+        <h3 id="md-title" class="font-extrabold text-slate-900 text-sm sm:text-base truncate"></h3>
+        <button onclick="closeProductDetail()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <div class="p-5 space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 aspect-[4/3] relative">
+            <img id="md-img" class="w-full h-full object-cover" alt="تصویر کالا" />
+            <span id="md-tier-badge" class="hidden absolute top-3 right-3 px-2.5 py-1 rounded-lg text-[11px] font-bold shadow-sm"></span>
+          </div>
+          <div class="flex flex-col justify-between space-y-3">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span id="md-cat" class="text-xs font-bold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg"></span>
+                <span id="md-code" class="text-[11px] font-mono text-slate-400"></span>
+              </div>
+              <div class="text-2xl font-black text-slate-900">
+                <span id="md-price"></span> <span class="text-xs font-semibold text-slate-500">تومان</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 pt-1">
+                <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2 text-center">
+                  <div class="text-xs text-slate-400">👁️ بازدید</div>
+                  <div id="md-views" class="text-sm font-black text-slate-800 mt-0.5"></div>
+                </div>
+                <div class="bg-rose-50/70 border border-rose-100 rounded-xl p-2 text-center">
+                  <div class="text-xs text-rose-500">❤️ پسند</div>
+                  <div id="md-likes" class="text-sm font-black text-rose-700 mt-0.5"></div>
+                </div>
+                <div class="bg-amber-50/70 border border-amber-100 rounded-xl p-2 text-center">
+                  <div class="text-xs text-amber-600">🔥 متقاضی</div>
+                  <div id="md-inquiries" class="text-sm font-black text-amber-800 mt-0.5"></div>
+                </div>
+              </div>
+              <div class="bg-emerald-50 border border-emerald-200/70 rounded-xl p-2.5 text-xs text-emerald-800 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 live-dot shrink-0"></span>
+                <span id="md-campaign-note"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-100 pt-4">
+          <h4 class="text-xs font-bold text-slate-500 mb-1.5">مشخصات و توضیحات کالا:</h4>
+          <p id="md-desc" class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line"></p>
+        </div>
+
+        <!-- فرم استعلام و سفارش -->
+        <div id="md-order-section" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-slate-900 text-sm">🛒 استعلام موجودی و ثبت سفارش سریع</h4>
+            <span class="text-[11px] text-slate-500">تضمین پیگیری توسط تیم فست</span>
+          </div>
+          <form id="buyer-inquiry-form" onsubmit="handleBuyerInquirySubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input type="hidden" id="inq-product-id" />
+            <input type="text" id="inq-name" required placeholder="نام و نام خانوادگی شما *" class="rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#EF394E]" />
+            <input type="tel" id="inq-phone" required dir="ltr" placeholder="شماره تماس (09...) *" class="text-right rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#EF394E]" />
+            <input type="text" id="inq-note" placeholder="توضیحات یا سوال شما (اختیاری)" class="sm:col-span-2 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#EF394E]" />
+            <button type="submit" class="sm:col-span-2 py-3 rounded-xl bg-[#EF394E] hover:bg-rose-600 text-white font-extrabold text-sm shadow-md transition-colors">
+              ثبت سفارش و دریافت تماس کارشناس فست
+            </button>
+          </form>
+        </div>
+
+        <!-- بخش نظرات و پرسش‌های مشتریان -->
+        <div class="border-t border-slate-100 pt-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-slate-900 text-sm flex items-center gap-1.5">
+              💬 نظرات و پرسش‌های مشتریان
+              <span id="md-comments-count" class="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">0</span>
+            </h4>
+          </div>
+          <div id="md-comments-list" class="space-y-2.5"></div>
+          <form id="buyer-comment-form" onsubmit="handleBuyerCommentSubmit(event)" class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2.5">
+            <input type="hidden" id="cmt-product-id" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input type="text" id="cmt-author" required placeholder="نام شما *" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs outline-none focus:border-[#EF394E]" />
+              <select id="cmt-rating" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs outline-none focus:border-[#EF394E]">
+                <option value="5">⭐⭐⭐⭐⭐ عالی (۵)</option>
+                <option value="4">⭐⭐⭐⭐ خوب (۴)</option>
+                <option value="3">⭐⭐⭐ متوسط (۳)</option>
+                <option value="2">⭐⭐ ضعیف (۲)</option>
+                <option value="1">⭐ بسیار ضعیف (۱)</option>
+              </select>
+            </div>
+            <textarea id="cmt-text" required rows="2" placeholder="نظر، تجربه خرید یا سوال خود را بنویسید..." class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs outline-none focus:border-[#EF394E]"></textarea>
+            <div class="flex justify-end">
+              <button type="submit" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors">ارسال نظر</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- مودال افزودن / ویرایش کامل کالا توسط ادمین                             -->
+  <!-- ===================================================================== -->
+  <div id="admin-product-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl animate-fade">
+      <div class="sticky top-0 bg-white border-b border-slate-100 px-5 py-3.5 flex items-center justify-between z-10">
+        <h3 id="apm-heading" class="font-extrabold text-slate-900 text-sm sm:text-base">افزودن کالای جدید</h3>
+        <button onclick="closeAdminProductModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold">✕</button>
+      </div>
+      <form id="admin-product-form" onsubmit="handleAdminProductSave(event)" class="p-5 space-y-4">
+        <input type="hidden" id="apm-id" />
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+          <label for="apm-image-input" class="w-full sm:w-36 h-28 rounded-xl border-2 border-dashed border-slate-300 hover:border-[#EF394E] bg-slate-50 flex flex-col items-center justify-center cursor-pointer overflow-hidden shrink-0">
+            <img id="apm-image-preview" class="hidden w-full h-full object-cover" alt="تصویر کالا" />
+            <div id="apm-image-placeholder" class="text-center p-2">
+              <div class="text-xl">📷</div>
+              <span class="text-[10px] font-bold text-slate-600 block">تغییر / آپلود عکس</span>
+            </div>
+          </label>
+          <input type="file" id="apm-image-input" accept="image/*" class="hidden" onchange="handleAdminImageUpload(event)" />
+          <div class="text-xs text-slate-500 space-y-1 flex-1">
+            <p id="apm-image-status" class="font-semibold text-slate-700">می‌توانید تصویر جدید انتخاب کنید یا تصویر فعلی را نگه دارید.</p>
+            <p>در صورت انتخاب نکردن عکس برای کالای جدید، یک تصویر پیش‌فرض ساخته می‌شود.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">عنوان کالا *</label>
+            <input type="text" id="apm-title" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#EF394E]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">دسته‌بندی *</label>
+            <select id="apm-category" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white outline-none focus:border-[#EF394E]">
+              <option value="کالای دیجیتال">کالای دیجیتال</option>
+              <option value="لوازم خانگی">لوازم خانگی</option>
+              <option value="خودرو و لوازم">خودرو و لوازم</option>
+              <option value="پوشاک و مد">پوشاک و مد</option>
+              <option value="املاک و خدمات">املاک و خدمات</option>
+              <option value="سایر">سایر</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">وضعیت انتشار</label>
+            <select id="apm-status" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white outline-none focus:border-[#EF394E]">
+              <option value="published">✅ منتشر شده</option>
+              <option value="pending">⏳ در انتظار تایید</option>
+              <option value="sold">🎉 فروخته شده</option>
+              <option value="rejected">❌ رد شده</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">قیمت پایه فروشنده (تومان) *</label>
+            <input type="number" id="apm-basePrice" required min="0" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#EF394E]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">قیمت نمایش در ویترین (تومان) *</label>
+            <input type="number" id="apm-publicPrice" required min="0" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#EF394E]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">جایگاه / نشان ویترین</label>
+            <select id="apm-tier" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white outline-none focus:border-[#EF394E]">
+              <option value="basic">عادی</option>
+              <option value="special">⚡ ویژه فست</option>
+              <option value="vip">👑 پیشنهاد VIP</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">پکیج تبلیغاتی</label>
+            <select id="apm-adPackage" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white outline-none focus:border-[#EF394E]">
+              <option value="basic">پکیج پایه</option>
+              <option value="special">پکیج ویژه</option>
+              <option value="vip">پکیج VIP</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">توضیحات کالا *</label>
+            <textarea id="apm-desc" required rows="3" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#EF394E]"></textarea>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">یادداشت وضعیت کمپین</label>
+            <input type="text" id="apm-note" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#EF394E]" />
+          </div>
+        </div>
+
+        <div class="border-t border-slate-100 pt-3">
+          <h4 class="text-xs font-bold text-slate-600 mb-2">مشخصات فروشنده اصلی (محرمانه نزد ادمین):</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input type="text" id="apm-shopName" placeholder="نام فروشگاه" class="rounded-xl border border-slate-300 px-3 py-2 text-xs outline-none focus:border-[#EF394E]" />
+            <input type="text" id="apm-managerName" placeholder="نام مسئول" class="rounded-xl border border-slate-300 px-3 py-2 text-xs outline-none focus:border-[#EF394E]" />
+            <input type="tel" id="apm-phone" dir="ltr" placeholder="شماره تماس (09...)" class="text-right rounded-xl border border-slate-300 px-3 py-2 text-xs outline-none focus:border-[#EF394E]" />
+            <input type="text" id="apm-city" placeholder="شهر" class="rounded-xl border border-slate-300 px-3 py-2 text-xs outline-none focus:border-[#EF394E]" />
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeAdminProductModal()" class="px-5 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">انصراف</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#EF394E] hover:bg-rose-600 text-white text-xs font-extrabold">💾 ذخیره کالا</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- مودال افزودن / ویرایش کامنت توسط ادمین                                 -->
+  <!-- ===================================================================== -->
+  <div id="admin-comment-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl animate-fade space-y-4">
+      <h3 id="acm-heading" class="font-extrabold text-slate-900 text-base">ثبت / ویرایش کامنت</h3>
+      <form onsubmit="handleAdminCommentSave(event)" class="space-y-3">
+        <input type="hidden" id="acm-id" />
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">مربوط به کالا</label>
+          <select id="acm-productId" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs bg-white outline-none focus:border-[#EF394E]"></select>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">نام نویسنده *</label>
+            <input type="text" id="acm-author" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs outline-none focus:border-[#EF394E]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">امتیاز</label>
+            <select id="acm-rating" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs bg-white outline-none focus:border-[#EF394E]">
+              <option value="5">۵ ستاره</option>
+              <option value="4">۴ ستاره</option>
+              <option value="3">۳ ستاره</option>
+              <option value="2">۲ ستاره</option>
+              <option value="1">۱ ستاره</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">متن نظر *</label>
+          <textarea id="acm-text" required rows="3" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs outline-none focus:border-[#EF394E]"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">پاسخ ادمین / فست (اختیاری)</label>
+          <input type="text" id="acm-reply" placeholder="پاسخ تیم فست که زیر نظر نمایش داده می‌شود..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs outline-none focus:border-[#EF394E]" />
+        </div>
+        <div class="flex items-center gap-2">
+          <input type="checkbox" id="acm-approved" checked class="w-4 h-4 accent-emerald-600" />
+          <label for="acm-approved" class="text-xs font-semibold text-slate-700">تایید شده و قابل نمایش در ویترین</label>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeAdminCommentModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">انصراف</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">ذخیره کامنت</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- مودال افزودن / ویرایش سفارش توسط ادمین                                 -->
+  <!-- ===================================================================== -->
+  <div id="admin-order-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl animate-fade space-y-4">
+      <h3 id="aom-heading" class="font-extrabold text-slate-900 text-base">ثبت / ویرایش سفارش</h3>
+      <form onsubmit="handleAdminOrderSave(event)" class="space-y-3">
+        <input type="hidden" id="aom-id" />
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">کالا</label>
+          <select id="aom-productId" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs bg-white outline-none focus:border-[#EF394E]"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">نام خریدار *</label>
+          <input type="text" id="aom-buyerName" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs outline-none focus:border-[#EF394E]" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">شماره تماس خریدار *</label>
+          <input type="tel" id="aom-buyerPhone" required dir="ltr" class="w-full text-right rounded-xl border border-slate-300 px-3 py-2 text-xs outline-none focus:border-[#EF394E]" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">توضیحات</label>
+          <textarea id="aom-note" rows="2" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs outline-none focus:border-[#EF394E]"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">وضعیت</label>
+          <select id="aom-status" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs bg-white outline-none">
+            <option value="جدید">🔴 جدید</option>
+            <option value="در حال پیگیری">🟡 در حال پیگیری</option>
+            <option value="تایید شده">✅ تایید شده</option>
+            <option value="فروش موفق">🟢 فروش موفق</option>
+          </select>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeAdminOrderModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">انصراف</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">ذخیره سفارش</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- مودال ورود مخفی ادمین                                                 -->
+  <!-- ===================================================================== -->
+  <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl animate-fade space-y-4 text-center">
+      <div class="w-14 h-14 rounded-2xl bg-slate-900 text-[#EF394E] flex items-center justify-center text-2xl mx-auto shadow-md">🔐</div>
+      <div>
+        <h3 class="font-extrabold text-slate-900 text-base">ورود به پنل مدیریت فست</h3>
+        <p class="text-xs text-slate-500 mt-1">لطفاً رمز عبور مدیر را وارد کنید</p>
+      </div>
+      <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+        <input type="password" id="admin-login-pin" inputmode="numeric" placeholder="رمز عبور" class="w-full text-center tracking-widest text-lg font-bold rounded-xl border border-slate-300 px-4 py-2.5 outline-none focus:border-[#EF394E]" />
+        <div class="flex gap-2">
+          <button type="button" onclick="closeAdminLoginModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">انصراف</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">ورود</button>
+        </div>
+      </form>
+      <p class="text-[11px] text-slate-400">رمز پیش‌فرض: <span class="font-mono font-bold text-slate-600">1234</span> (در تنظیمات تغییر دهید)</p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- مودال تایید حذف (جایگزین confirm)                                     -->
+  <!-- ===================================================================== -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl animate-fade space-y-4">
+      <h3 id="cm-title" class="font-bold text-slate-900 text-base">تایید عملیات</h3>
+      <p id="cm-msg" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">انصراف</button>
+        <button id="cm-ok" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">تایید و ادامه</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- کانتینر اعلان‌ها (Toast)                                               -->
+  <!-- ===================================================================== -->
+  <div id="toast-box" class="fixed top-20 left-4 right-4 sm:left-auto sm:right-5 sm:w-80 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- منطق کامل برنامه (JavaScript)                                         -->
+  <!-- ===================================================================== -->
+  <script>
+    const STORAGE_KEY = 'fast_marketplace_v3_final';
+    const LIKES_KEY = 'fast_marketplace_v3_liked_ids';
+    const TG_LOG_KEY = 'fast_marketplace_tg_logs_v1';
+    const CATEGORIES = ['همه', 'کالای دیجیتال', 'لوازم خانگی', 'خودرو و لوازم', 'پوشاک و مد', 'املاک و خدمات', 'سایر'];
+
+    const DEFAULT_TG_EVENTS = {
+      newProductClean: true,
+      productApprovedFull: true,
+      newOrderAlert: true,
+      orderConfirmedFull: true,
+      newComment: true,
+      likes: true,
+      views: true,
+      sellerTrack: true,
+      adminLogs: true
+    };
+
+    function makeSvgImg(label, c1, c2, emoji) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="700" height="525" viewBox="0 0 700 525">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
+        <rect width="700" height="525" fill="url(#g)"/>
+        <circle cx="350" cy="215" r="95" fill="rgba(255,255,255,0.16)"/>
+        <text x="350" y="248" font-size="88" text-anchor="middle">${emoji}</text>
+        <text x="350" y="380" font-family="Tahoma, sans-serif" font-size="26" font-weight="bold" fill="#fff" text-anchor="middle">${label}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    function getSeedData() {
+      return {
+        settings: {
+          adminPin: '1234',
+          tgToken: '',
+          tgChatId: '',
+          tgApiBase: 'https://api.telegram.org',
+          tgEvents: { ...DEFAULT_TG_EVENTS },
+          firebaseUrl: 'https://adstelegram-49ae3-default-rtdb.firebaseio.com',
+          packages: {
+            basic: { id: 'basic', name: 'پکیج پایه', desc: 'معرفی استاندارد در شبکه دیجیتال فست', price: 290000 },
+            special: { id: 'special', name: 'پکیج ویژه', desc: 'معرفی گسترده + نشان ویژه ویترین', price: 590000 },
+            vip: { id: 'vip', name: 'پکیج VIP', desc: 'حداکثر بازدید + جایگاه اول ویترین', price: 1200000 }
+          }
+        },
+        sellerProfile: {
+          shopName: '',
+          managerName: '',
+          phone: '',
+          city: ''
+        },
+        products: [
+          {
+            id: 'FST-1041',
+            title: 'لپ‌تاپ مهندسی HP ZBook 15 G6 استوک گرید A++',
+            category: 'کالای دیجیتال',
+            basePrice: 31500000,
+            publicPrice: 34900000,
+            description: 'پردازنده Core i7 نسل ۹، رم ۳۲ گیگابایت، حافظه ۱ ترابایت SSD NVMe، گرافیک ۴ گیگابایت Quadro، بسیار تمیز با مهلت تست ۱۵ روزه.',
+            image: makeSvgImg('لپ‌تاپ مهندسی HP ZBook', '#0f172a', '#334155', '💻'),
+            status: 'published',
+            tier: 'vip',
+            adPackage: 'vip',
+            stats: { views: 2480, likes: 134, inquiries: 18 },
+            campaignNote: 'در حال نمایش گسترده در موج اول شبکه دیجیتال فست',
+            seller: { shopName: 'بازرگانی تک‌کالا', managerName: 'امیر حسینی', phone: '09123456789', city: 'تهران' },
+            createdAt: Date.now() - 86400000 * 2
+          },
+          {
+            id: 'FST-1042',
+            title: 'گوشی پرچمدار سامسونگ S24 Ultra حافظه 256GB',
+            category: 'کالای دیجیتال',
+            basePrice: 64000000,
+            publicPrice: 67800000,
+            description: 'پلمپ شرکتی، رجیستر شده با کد فعال‌سازی، رنگ تیتانیوم خاکستری، ۱۸ ماه گارانتی معتبر.',
+            image: makeSvgImg('گوشی سامسونگ S24 Ultra', '#881337', '#EF394E', '📱'),
+            status: 'published',
+            tier: 'special',
+            adPackage: 'special',
+            stats: { views: 1890, likes: 112, inquiries: 14 },
+            campaignNote: 'منتشر شده با نشان ویژه - استقبال بالا',
+            seller: { shopName: 'موبایل پایتخت', managerName: 'آقای نادری', phone: '09191112233', city: 'شیراز' },
+            createdAt: Date.now() - 86400000
+          }
+        ],
+        orders: [],
+        comments: [
+          {
+            id: 'CMT-101',
+            productId: 'FST-1041',
+            author: 'محمد رضایی',
+            rating: 5,
+            text: 'واقعاً دستگاه تمیز و باکیفیتی هست، از خریدم راضی‌ام.',
+            reply: 'ممنون از اعتماد شما به بازارچه فست.',
+            approved: true,
+            createdAt: new Date().toLocaleDateString('fa-IR')
+          }
+        ]
+      };
+    }
+
+    let appData = loadLocalData();
+    let likedIds = JSON.parse(localStorage.getItem(LIKES_KEY) || '[]');
+    let tgLogs = JSON.parse(localStorage.getItem(TG_LOG_KEY) || '[]');
+    const recentViewNotified = {}; // جلوگیری از ارسال تکراری بازدید در بازه کوتاه
+
+    const ui = {
+      publicTab: 'buyer',
+      sellerSubTab: 'submit',
+      adminSubTab: 'products',
+      adminProdFilter: 'all',
+      selectedCategory: 'همه',
+      selectedPackage: 'special',
+      isAdminMode: false,
+      uploadedDataUrl: '',
+      adminUploadedDataUrl: '',
+      currentDetailProductId: null,
+      logoClicks: [],
+      confirmAction: null
+    };
+
+    function ensureDataShape(d) {
+      const seed = getSeedData();
+      if (!d || typeof d !== 'object') return seed;
+      if (!Array.isArray(d.products)) d.products = [];
+      if (!Array.isArray(d.orders)) d.orders = [];
+      if (!Array.isArray(d.comments)) d.comments = [];
+      if (!d.settings) d.settings = seed.settings;
+      if (!d.settings.packages) d.settings.packages = seed.settings.packages;
+      d.settings.tgEvents = { ...DEFAULT_TG_EVENTS, ...(d.settings.tgEvents || {}) };
+      if (!d.sellerProfile) d.sellerProfile = { shopName: '', managerName: '', phone: '', city: '' };
+      return d;
+    }
+
+    function loadLocalData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('fast_marketplace_v2_data');
+        if (raw) return ensureDataShape(JSON.parse(raw));
+      } catch (e) { console.error(e); }
+      const seed = getSeedData();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+      return seed;
+    }
+
+    function saveData(syncCloud = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {
+        showToast('حافظه محلی پر شده است. لطفاً برخی تصاویر قدیمی را حذف کنید.', 'error');
+      }
+      if (syncCloud && appData.settings.firebaseUrl) {
+        pushToFirebase();
+      }
+    }
+
+    function fmtNum(n) { return (Number(n) || 0).toLocaleString('fa-IR'); }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function nowFaTime() {
+      return new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function showToast(msg, type = 'success') {
+      const box = document.getElementById('toast-box');
+      const styles = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        info: 'bg-slate-800 text-white'
+      };
+      const div = document.createElement('div');
+      div.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-semibold animate-fade ${styles[type] || styles.info}`;
+      div.textContent = msg;
+      box.appendChild(div);
+      setTimeout(() => {
+        div.style.opacity = '0';
+        div.style.transition = 'opacity 0.25s';
+        setTimeout(() => div.remove(), 260);
+      }, 3400);
+    }
+
+    // ==================== سازنده‌های پیام تلگرام (پاک در مقابل کامل) ====================
+    function isTgEventOn(key) {
+      const ev = appData.settings?.tgEvents || DEFAULT_TG_EVENTS;
+      return ev[key] !== false;
+    }
+
+    // ۱. نسخه پاک و آماده انتشار (فقط عکس + مشخصات و توضیحات، بدون اطلاعات فروشنده و خریدار)
+    function buildCleanProductCaption(p) {
+      return (
+        `⚡ <b>${escapeHtml(p.title)}</b>\n\n` +
+        `📂 دسته‌بندی: ${escapeHtml(p.category)}\n` +
+        `💰 قیمت: <b>${fmtNum(p.publicPrice || p.basePrice)} تومان</b>\n\n` +
+        `📝 <b>مشخصات و توضیحات:</b>\n${escapeHtml(p.description)}\n\n` +
+        `🔖 کد کالا: <code>${escapeHtml(p.id)}</code>\n` +
+        `🛒 برای استعلام موجودی و ثبت سفارش سریع پیام دهید.`
+      );
+    }
+
+    // ۲. نسخه کامل تایید کالا توسط ادمین (عکس + توضیحات + اطلاعات کامل فروشنده)
+    function buildApprovedProductFullCaption(p) {
+      const pkg = (appData.settings.packages[p.adPackage] || {}).name || 'پایه';
+      const margin = (Number(p.publicPrice) || 0) - (Number(p.basePrice) || 0);
+      return (
+        `✅ <b>کالا تایید و منتشر شد (گزارش کامل مدیریتی)</b>\n\n` +
+        `🏷️ عنوان: <b>${escapeHtml(p.title)}</b>\n` +
+        `🔖 کد کالا: <code>${escapeHtml(p.id)}</code> | 📂 دسته: ${escapeHtml(p.category)}\n` +
+        `📣 پکیج: <b>${escapeHtml(pkg)}</b>\n` +
+        `💰 قیمت پایه فروشنده: ${fmtNum(p.basePrice)} تومان\n` +
+        `🏷️ قیمت ویترین: <b>${fmtNum(p.publicPrice)} تومان</b>\n` +
+        `📈 حاشیه سود: ${fmtNum(margin)} تومان\n\n` +
+        `📝 <b>توضیحات کالا:</b>\n${escapeHtml(p.description)}\n\n` +
+        `━━━━━━━━━━━━━━\n` +
+        `🏪 <b>مشخصات فروشنده:</b>\n` +
+        `• فروشگاه: <b>${escapeHtml(p.seller?.shopName || '-')}</b>\n` +
+        `• مسئول: ${escapeHtml(p.seller?.managerName || '-')}\n` +
+        `• شهر: ${escapeHtml(p.seller?.city || '-')}\n` +
+        `• شماره تماس: <code>${escapeHtml(p.seller?.phone || '-')}</code>`
+      );
+    }
+
+    // ۳. نسخه کامل تایید سفارش توسط ادمین (عکس کالا + توضیحات + مشخصات کامل فروشنده + مشخصات خریدار)
+    function buildConfirmedOrderFullCaption(order, p) {
+      const margin = p ? ((Number(p.publicPrice) || 0) - (Number(p.basePrice) || 0)) : 0;
+      const productPart = p
+        ? (
+            `🏷️ کالا: <b>${escapeHtml(p.title)}</b>\n` +
+            `🔖 کد کالا: <code>${escapeHtml(p.id)}</code> | 📂 دسته: ${escapeHtml(p.category)}\n` +
+            `💰 قیمت ویترین: <b>${fmtNum(p.publicPrice)} تومان</b>\n` +
+            `💵 قیمت پایه فروشنده: ${fmtNum(p.basePrice)} تومان (سود: ${fmtNum(margin)} تومان)\n` +
+            `📝 توضیحات: ${escapeHtml(p.description)}\n\n` +
+            `━━━━━━━━━━━━━━\n` +
+            `🏪 <b>مشخصات فروشنده (تامین‌کننده):</b>\n` +
+            `• فروشگاه: <b>${escapeHtml(p.seller?.shopName || '-')}</b>\n` +
+            `• مسئول: ${escapeHtml(p.seller?.managerName || '-')}\n` +
+            `• شهر: ${escapeHtml(p.seller?.city || '-')}\n` +
+            `• تماس فروشنده: <code>${escapeHtml(p.seller?.phone || '-')}</code>\n\n`
+          )
+        : `🏷️ کالا: <b>${escapeHtml(order.productTitle)}</b> (<code>${escapeHtml(order.productId)}</code>)\n\n`;
+
+      return (
+        `🤝 <b>سفارش تایید شد (${escapeHtml(order.status)})</b>\n` +
+        `🔖 کد سفارش: <code>${escapeHtml(order.id)}</code> | 🕒 ${nowFaTime()}\n\n` +
+        productPart +
+        `━━━━━━━━━━━━━━\n` +
+        `👤 <b>مشخصات خریدار:</b>\n` +
+        `• نام: <b>${escapeHtml(order.buyerName)}</b>\n` +
+        `• تماس خریدار: <code>${escapeHtml(order.buyerPhone)}</code>\n` +
+        `• یادداشت خریدار: ${escapeHtml(order.note || 'ندارد')}`
+      );
+    }
+
+    function addTgLog(label, ok, detail = '') {
+      tgLogs.unshift({
+        time: nowFaTime(),
+        label,
+        ok,
+        detail
+      });
+      if (tgLogs.length > 40) tgLogs = tgLogs.slice(0, 40);
+      try { localStorage.setItem(TG_LOG_KEY, JSON.stringify(tgLogs)); } catch {}
+      renderTgActivityLogs();
+    }
+
+    function renderTgActivityLogs() {
+      const box = document.getElementById('tg-activity-log');
+      if (!box) return;
+      if (tgLogs.length === 0) {
+        box.innerHTML = `<div class="text-slate-400">هنوز رویدادی ثبت نشده است.</div>`;
+        return;
+      }
+      box.innerHTML = tgLogs.map(item => `
+        <div class="flex items-start justify-between gap-2 border-b border-slate-800 pb-1">
+          <span class="${item.ok ? 'text-emerald-400' : 'text-rose-400'}">${item.ok ? '✅' : '❌'} ${escapeHtml(item.label)} ${item.detail ? `(${escapeHtml(item.detail)})` : ''}</span>
+          <span class="text-slate-500 shrink-0">${item.time}</span>
+        </div>
+      `).join('');
+    }
+
+    function clearTelegramLogs() {
+      tgLogs = [];
+      localStorage.removeItem(TG_LOG_KEY);
+      renderTgActivityLogs();
+    }
+
+    // ==================== دسترسی مخفی ادمین ====================
+    function handleLogoSecretClick() {
+      const now = Date.now();
+      ui.logoClicks = ui.logoClicks.filter(t => now - t < 3000);
+      ui.logoClicks.push(now);
+      if (ui.logoClicks.length >= 5) {
+        ui.logoClicks = [];
+        openAdminLoginModal();
+      } else if (ui.publicTab !== 'buyer') {
+        switchPublicTab('buyer');
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a' || e.code === 'KeyA')) {
+        e.preventDefault();
+        openAdminLoginModal();
+      }
+    });
+
+    function openAdminLoginModal() {
+      document.getElementById('admin-login-pin').value = '';
+      document.getElementById('admin-login-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('admin-login-pin').focus(), 100);
+    }
+
+    function closeAdminLoginModal() {
+      document.getElementById('admin-login-modal').classList.add('hidden');
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const pin = document.getElementById('admin-login-pin').value.trim();
+      if (pin === appData.settings.adminPin) {
+        closeAdminLoginModal();
+        enterAdminPanel();
+        showToast('ورود به پنل مدیریت فست موفقیت‌آمیز بود.', 'success');
+      } else {
+        showToast('رمز عبور اشتباه است.', 'error');
+      }
+    }
+
+    function enterAdminPanel() {
+      ui.isAdminMode = true;
+      document.getElementById('public-header').classList.add('hidden');
+      document.getElementById('public-footer').classList.add('hidden');
+      document.getElementById('mobile-bottom-nav').classList.add('hidden');
+      document.getElementById('view-buyer').classList.add('hidden');
+      document.getElementById('view-seller').classList.add('hidden');
+      document.getElementById('view-admin').classList.remove('hidden');
+      renderAdminPanel();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function exitAdminPanel() {
+      ui.isAdminMode = false;
+      document.getElementById('view-admin').classList.add('hidden');
+      document.getElementById('public-header').classList.remove('hidden');
+      document.getElementById('public-footer').classList.remove('hidden');
+      document.getElementById('mobile-bottom-nav').classList.remove('hidden');
+      switchPublicTab('buyer');
+    }
+
+    // ==================== ناوبری عمومی ====================
+    function switchPublicTab(tab) {
+      ui.publicTab = tab;
+      document.getElementById('view-buyer').classList.toggle('hidden', tab !== 'buyer');
+      document.getElementById('view-seller').classList.toggle('hidden', tab !== 'seller');
+
+      ['buyer', 'seller'].forEach(t => {
+        const d = document.getElementById(`tab-desktop-${t}`);
+        const m = document.getElementById(`tab-mobile-${t}`);
+        if (t === tab) {
+          d.className = 'px-5 py-2 rounded-lg text-sm font-bold transition-all flex items-center gap-2 bg-white text-[#EF394E] shadow-sm';
+          m.className = 'flex-1 flex flex-col items-center py-1.5 rounded-xl text-xs font-bold bg-rose-50 text-[#EF394E]';
+        } else {
+          d.className = 'px-5 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 text-slate-600 hover:text-slate-900';
+          m.className = 'flex-1 flex flex-col items-center py-1.5 rounded-xl text-xs font-semibold text-slate-500';
+        }
+      });
+
+      if (tab === 'buyer') renderBuyerProducts();
+      if (tab === 'seller') renderSellerPortal();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== ۱. ویترین خریداران ====================
+    function renderCategoryChips() {
+      const box = document.getElementById('buyer-category-chips');
+      box.innerHTML = CATEGORIES.map(cat => {
+        const active = ui.selectedCategory === cat;
+        return `<button onclick="selectBuyerCategory('${cat}')" class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all ${active ? 'bg-[#EF394E] text-white border-[#EF394E] shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">${cat}</button>`;
+      }).join('');
+    }
+
+    function selectBuyerCategory(cat) {
+      ui.selectedCategory = cat;
+      renderCategoryChips();
+      renderBuyerProducts();
+    }
+
+    function renderBuyerProducts() {
+      const grid = document.getElementById('buyer-products-grid');
+      const q = (document.getElementById('buyer-search').value || '').trim().toLowerCase();
+      const sortBy = document.getElementById('buyer-sort').value;
+
+      let list = appData.products.filter(p => {
+        if (p.status !== 'published' && p.status !== 'sold') return false;
+        if (ui.selectedCategory !== 'همه' && p.category !== ui.selectedCategory) return false;
+        if (q && !p.title.toLowerCase().includes(q) && !p.description.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (sortBy === 'views') return (b.stats?.views || 0) - (a.stats?.views || 0);
+        if (sortBy === 'likes') return (b.stats?.likes || 0) - (a.stats?.likes || 0);
+        if (sortBy === 'cheapest') return (a.publicPrice || 0) - (b.publicPrice || 0);
+        const tierScore = t => (t === 'vip' ? 2 : t === 'special' ? 1 : 0);
+        if (tierScore(b.tier) !== tierScore(a.tier)) return tierScore(b.tier) - tierScore(a.tier);
+        return (b.createdAt || 0) - (a.createdAt || 0);
+      });
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-12 text-center text-sm text-slate-500">کالایی با این فیلتر یافت نشد.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
+        const isLiked = likedIds.includes(p.id);
+        const cmtCount = appData.comments.filter(c => c.productId === p.id && c.approved).length;
+        let badgeHtml = '';
+        if (p.status === 'sold') {
+          badgeHtml = '<span class="absolute top-3 right-3 bg-slate-900/90 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">فروخته شده</span>';
+        } else if (p.tier === 'vip') {
+          badgeHtml = '<span class="absolute top-3 right-3 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-lg shadow">👑 پیشنهاد VIP</span>';
+        } else if (p.tier === 'special') {
+          badgeHtml = '<span class="absolute top-3 right-3 bg-[#EF394E] text-white text-[11px] font-bold px-2.5 py-1 rounded-lg shadow">⚡ ویژه فست</span>';
+        }
+
+        return `
+        <article onclick="openProductDetail('${p.id}')" class="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-lg hover:border-rose-200 transition-all cursor-pointer flex flex-col">
+          <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden">
+            <img src="${p.image}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ${p.status === 'sold' ? 'grayscale opacity-75' : ''}" />
+            ${badgeHtml}
+            <span class="absolute bottom-2.5 left-2.5 bg-white/90 backdrop-blur-sm text-slate-700 text-[10px] font-bold px-2 py-0.5 rounded-md">${escapeHtml(p.category)}</span>
+          </div>
+
+          <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm line-clamp-2 group-hover:text-[#EF394E] transition-colors">${escapeHtml(p.title)}</h3>
+              <p class="text-xs text-slate-500 line-clamp-2 mt-1 leading-relaxed">${escapeHtml(p.description)}</p>
+            </div>
+
+            <div class="space-y-2.5 pt-2 border-t border-slate-100">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-base sm:text-lg font-black text-slate-900">${fmtNum(p.publicPrice)}</span>
+                  <span class="text-[11px] text-slate-500 mr-0.5">تومان</span>
+                </div>
+                <span class="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 live-dot"></span> آمار زنده
+                </span>
+              </div>
+
+              <div class="flex items-center justify-between bg-slate-50 rounded-xl px-2.5 py-2 text-[11px] font-semibold text-slate-600 border border-slate-100">
+                <span title="بازدید کل">👁️ ${fmtNum(p.stats?.views || 0)}</span>
+                <button type="button" onclick="toggleProductLike(event, '${p.id}')" class="flex items-center gap-1 px-1.5 py-0.5 rounded-lg transition-colors ${isLiked ? 'text-[#EF394E] bg-rose-50 font-bold' : 'hover:text-[#EF394E]'}">
+                  <span>${isLiked ? '❤️' : '🤍'}</span> ${fmtNum(p.stats?.likes || 0)}
+                </button>
+                <span title="نظرات">💬 ${fmtNum(cmtCount)}</span>
+              </div>
+            </div>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    function toggleProductLike(e, id) {
+      e.stopPropagation();
+      const p = appData.products.find(x => x.id === id);
+      if (!p) return;
+      if (!p.stats) p.stats = { views: 0, likes: 0, inquiries: 0 };
+      const idx = likedIds.indexOf(id);
+      let isNowLiked = false;
+      if (idx === -1) {
+        likedIds.push(id);
+        p.stats.likes = (p.stats.likes || 0) + 1;
+        isNowLiked = true;
+      } else {
+        likedIds.splice(idx, 1);
+        p.stats.likes = Math.max(0, (p.stats.likes || 1) - 1);
+      }
+      localStorage.setItem(LIKES_KEY, JSON.stringify(likedIds));
+      saveData();
+      renderBuyerProducts();
+
+      if (isTgEventOn('likes')) {
+        const icon = isNowLiked ? '❤️ <b>پسند (لایک) جدید</b>' : '🤍 <b>برداشتن پسند (آنلایک)</b>';
+        silentTelegramSendText(
+          `${icon}\n` +
+          `📦 کالا: <b>${escapeHtml(p.title)}</b> (<code>${escapeHtml(p.id)}</code>)\n` +
+          `📊 مجموع پسندها: ${fmtNum(p.stats.likes)} | 🕒 ${nowFaTime()}`,
+          isNowLiked ? 'لایک کالا' : 'آنلایک کالا'
+        );
+      }
+    }
+
+    function openProductDetail(id) {
+      const p = appData.products.find(x => x.id === id);
+      if (!p) return;
+      ui.currentDetailProductId = id;
+
+      // ثبت واقعی بازدید و گزارش آن به تلگرام (با ضداسپم ۳۰ ثانیه‌ای برای هر کالا)
+      if (!p.stats) p.stats = { views: 0, likes: 0, inquiries: 0 };
+      const now = Date.now();
+      if (!recentViewNotified[id] || now - recentViewNotified[id] > 30000) {
+        recentViewNotified[id] = now;
+        p.stats.views = (p.stats.views || 0) + 1;
+        saveData();
+        renderBuyerProducts();
+
+        if (isTgEventOn('views')) {
+          silentTelegramSendText(
+            `👁️ <b>بازدید جدید از کالا</b>\n` +
+            `📦 کالا: <b>${escapeHtml(p.title)}</b> (<code>${escapeHtml(p.id)}</code>)\n` +
+            `📊 کل بازدیدها: ${fmtNum(p.stats.views)} | 🕒 ${nowFaTime()}`,
+            'بازدید کالا'
+          );
+        }
+      }
+
+      document.getElementById('md-title').textContent = p.title;
+      document.getElementById('md-img').src = p.image;
+      document.getElementById('md-cat').textContent = p.category;
+      document.getElementById('md-code').textContent = `کد: ${p.id}`;
+      document.getElementById('md-price').textContent = fmtNum(p.publicPrice);
+      document.getElementById('md-views').textContent = fmtNum(p.stats?.views || 0);
+      document.getElementById('md-likes').textContent = fmtNum(p.stats?.likes || 0);
+      document.getElementById('md-inquiries').textContent = fmtNum(p.stats?.inquiries || 0);
+      document.getElementById('md-campaign-note').textContent = p.campaignNote || 'در حال نمایش در شبکه تبلیغات دیجیتال فست';
+      document.getElementById('md-desc').textContent = p.description;
+
+      const badge = document.getElementById('md-tier-badge');
+      if (p.status === 'sold') {
+        badge.textContent = 'فروخته شده';
+        badge.className = 'absolute top-3 right-3 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-900 text-white';
+      } else if (p.tier === 'vip') {
+        badge.textContent = '👑 پیشنهاد VIP';
+        badge.className = 'absolute top-3 right-3 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500 text-white';
+      } else if (p.tier === 'special') {
+        badge.textContent = '⚡ ویژه فست';
+        badge.className = 'absolute top-3 right-3 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#EF394E] text-white';
+      } else {
+        badge.className = 'hidden';
+      }
+
+      document.getElementById('md-order-section').classList.toggle('hidden', p.status === 'sold');
+      document.getElementById('buyer-inquiry-form').reset();
+      document.getElementById('inq-product-id').value = p.id;
+      document.getElementById('buyer-comment-form').reset();
+      document.getElementById('cmt-product-id').value = p.id;
+
+      renderProductDetailComments(id);
+      document.getElementById('product-detail-modal').classList.remove('hidden');
+    }
+
+    function closeProductDetail() {
+      document.getElementById('product-detail-modal').classList.add('hidden');
+    }
+
+    function renderProductDetailComments(productId) {
+      const list = appData.comments.filter(c => c.productId === productId && c.approved);
+      document.getElementById('md-comments-count').textContent = fmtNum(list.length);
+      const box = document.getElementById('md-comments-list');
+      if (list.length === 0) {
+        box.innerHTML = `<div class="text-xs text-slate-400 bg-slate-50 rounded-xl p-3 text-center">هنوز نظری ثبت نشده است. اولین نفر باشید!</div>`;
+        return;
+      }
+      box.innerHTML = list.map(c => `
+        <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-1.5 text-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-slate-900">${escapeHtml(c.author)}</span>
+            <span class="text-[11px] text-amber-500">${'⭐'.repeat(Number(c.rating) || 5)}</span>
+          </div>
+          <p class="text-slate-700 leading-relaxed">${escapeHtml(c.text)}</p>
+          ${c.reply ? `<div class="bg-emerald-50 border border-emerald-100 rounded-lg px-2.5 py-1.5 text-[11px] text-emerald-800"><strong>پاسخ فست:</strong> ${escapeHtml(c.reply)}</div>` : ''}
+          <div class="text-[10px] text-slate-400">${escapeHtml(c.createdAt || '')}</div>
+        </div>
+      `).join('');
+    }
+
+    function handleBuyerCommentSubmit(e) {
+      e.preventDefault();
+      const pid = document.getElementById('cmt-product-id').value;
+      const newCmt = {
+        id: 'CMT-' + Math.floor(1000 + Math.random() * 9000),
+        productId: pid,
+        author: document.getElementById('cmt-author').value.trim(),
+        rating: Number(document.getElementById('cmt-rating').value) || 5,
+        text: document.getElementById('cmt-text').value.trim(),
+        reply: '',
+        approved: true,
+        createdAt: new Date().toLocaleDateString('fa-IR')
+      };
+      appData.comments.unshift(newCmt);
+      saveData();
+      document.getElementById('buyer-comment-form').reset();
+      document.getElementById('cmt-product-id').value = pid;
+      renderProductDetailComments(pid);
+      renderBuyerProducts();
+      showToast('نظر شما با موفقیت ثبت شد!', 'success');
+
+      if (isTgEventOn('newComment')) {
+        const prod = appData.products.find(x => x.id === pid);
+        const msg =
+          `💬 <b>نظر و بازخورد جدید در بازارچه فست</b>\n\n` +
+          `📦 کالا: <b>${escapeHtml(prod ? prod.title : pid)}</b> (<code>${escapeHtml(pid)}</code>)\n` +
+          `👤 نویسنده: <b>${escapeHtml(newCmt.author)}</b>\n` +
+          `⭐ امتیاز: ${'⭐'.repeat(newCmt.rating)} (${newCmt.rating} از ۵)\n` +
+          `📝 متن نظر:\n${escapeHtml(newCmt.text)}\n\n` +
+          `🔖 کد نظر: <code>${escapeHtml(newCmt.id)}</code> | 🕒 ${nowFaTime()}`;
+        silentTelegramSendText(msg, 'نظر جدید کاربر');
+      }
+    }
+
+    async function handleBuyerInquirySubmit(e) {
+      e.preventDefault();
+      const pid = document.getElementById('inq-product-id').value;
+      const p = appData.products.find(x => x.id === pid);
+      if (!p) return;
+
+      const order = {
+        id: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
+        productId: p.id,
+        productTitle: p.title,
+        buyerName: document.getElementById('inq-name').value.trim(),
+        buyerPhone: document.getElementById('inq-phone').value.trim(),
+        note: document.getElementById('inq-note').value.trim(),
+        status: 'جدید',
+        createdAt: new Date().toLocaleDateString('fa-IR')
+      };
+
+      if (!p.stats) p.stats = { views: 0, likes: 0, inquiries: 0 };
+      p.stats.inquiries = (p.stats.inquiries || 0) + 1;
+      appData.orders.unshift(order);
+      saveData();
+      closeProductDetail();
+      renderBuyerProducts();
+      showToast(`سفارش شما با کد ${order.id} ثبت شد! کارشناسان فست به زودی با شما تماس می‌گیرند.`, 'success');
+
+      // در لحظه ثبت سفارش، مشخصات تماس خریدار و فروشنده در پنل می‌ماند؛ فقط اعلان محرمانه ارسال می‌شود
+      if (isTgEventOn('newOrderAlert')) {
+        const msg =
+          `🛒 <b>سفارش / استعلام جدید ثبت شد</b>\n\n` +
+          `🔖 کد سفارش: <code>${escapeHtml(order.id)}</code>\n` +
+          `📦 کالا: <b>${escapeHtml(p.title)}</b> (<code>${escapeHtml(p.id)}</code>)\n` +
+          `💰 قیمت ویترین: ${fmtNum(p.publicPrice)} تومان\n` +
+          `📝 پیام خریدار: ${escapeHtml(order.note || 'ندارد')}\n` +
+          `🕒 ساعت ثبت: ${nowFaTime()}\n\n` +
+          `🔒 <i>مشخصات کامل خریدار و فروشنده در پنل مدیریت ذخیره شد. پس از «تایید سفارش» در پنل، عکس و مشخصات کامل به تلگرام ارسال می‌گردد.</i>`;
+        silentTelegramSendText(msg, 'ثبت سفارش جدید (محرمانه)');
+      }
+    }
+
+    // ==================== ۲. پنل فروشندگان ====================
+    function renderSellerPortal() {
+      const sp = appData.sellerProfile || {};
+      if (sp.shopName) document.getElementById('s-shopName').value = sp.shopName;
+      if (sp.managerName) document.getElementById('s-managerName').value = sp.managerName;
+      if (sp.phone) {
+        document.getElementById('s-phone').value = sp.phone;
+        if (!document.getElementById('track-phone-input').value) {
+          document.getElementById('track-phone-input').value = sp.phone;
+        }
+      }
+      if (sp.city) document.getElementById('s-city').value = sp.city;
+
+      renderAdPackages();
+      switchSellerSubTab(ui.sellerSubTab);
+    }
+
+    function switchSellerSubTab(sub) {
+      ui.sellerSubTab = sub;
+      document.getElementById('seller-pane-submit').classList.toggle('hidden', sub !== 'submit');
+      document.getElementById('seller-pane-track').classList.toggle('hidden', sub !== 'track');
+
+      ['submit', 'track'].forEach(t => {
+        const btn = document.getElementById(`stab-${t}`);
+        btn.className = t === sub
+          ? 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-[#EF394E] text-white shadow-sm transition-all'
+          : 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-50 transition-all';
+      });
+      if (sub === 'track') renderSellerTracking(false);
+    }
+
+    function renderAdPackages() {
+      const pkgs = appData.settings.packages;
+      const box = document.getElementById('ad-packages-grid');
+      const order = ['basic', 'special', 'vip'];
+      box.innerHTML = order.map(key => {
+        const pkg = pkgs[key];
+        const selected = ui.selectedPackage === key;
+        return `
+        <div onclick="selectAdPackage('${key}')" class="cursor-pointer rounded-2xl p-4 border-2 transition-all ${selected ? 'border-[#EF394E] bg-rose-50/50 shadow-sm' : 'border-slate-200 hover:border-slate-300 bg-white'}">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-extrabold text-sm text-slate-900">${escapeHtml(pkg.name)}</span>
+            <span class="w-5 h-5 rounded-full border-2 flex items-center justify-center ${selected ? 'border-[#EF394E] bg-[#EF394E] text-white text-[10px]' : 'border-slate-300'}">${selected ? '✓' : ''}</span>
+          </div>
+          <p class="text-xs text-slate-500 mb-3 min-h-[32px]">${escapeHtml(pkg.desc)}</p>
+          <div class="text-base font-black text-[#EF394E]">${fmtNum(pkg.price)} <span class="text-[11px] font-semibold text-slate-500">تومان</span></div>
+        </div>`;
+      }).join('');
+    }
+
+    function selectAdPackage(key) {
+      ui.selectedPackage = key;
+      renderAdPackages();
+    }
+
+    function compressImageFile(file, callback) {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const max = 900;
+          let w = img.width, h = img.height;
+          if (w > max || h > max) {
+            if (w > h) { h = Math.round(h * max / w); w = max; }
+            else { w = Math.round(w * max / h); h = max; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL('image/jpeg', 0.75), w, h);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleSellerImageUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const status = document.getElementById('s-image-status');
+      status.textContent = 'در حال بهینه‌سازی تصویر...';
+      compressImageFile(file, (dataUrl, w, h) => {
+        ui.uploadedDataUrl = dataUrl;
+        const prev = document.getElementById('s-image-preview');
+        prev.src = dataUrl;
+        prev.classList.remove('hidden');
+        document.getElementById('s-image-placeholder').classList.add('hidden');
+        status.textContent = `تصویر آماده است (${w}×${h} پیکسل)`;
+      });
+    }
+
+    async function handleSellerSubmit(e) {
+      e.preventDefault();
+      if (!ui.uploadedDataUrl) {
+        showToast('لطفاً تصویر کالا را انتخاب کنید.', 'error');
+        return;
+      }
+
+      const seller = {
+        shopName: document.getElementById('s-shopName').value.trim(),
+        managerName: document.getElementById('s-managerName').value.trim(),
+        phone: document.getElementById('s-phone').value.trim(),
+        city: document.getElementById('s-city').value.trim()
+      };
+      appData.sellerProfile = seller;
+
+      const basePrice = Number(document.getElementById('s-basePrice').value) || 0;
+      const newProd = {
+        id: 'FST-' + Math.floor(1000 + Math.random() * 9000),
+        title: document.getElementById('s-title').value.trim(),
+        category: document.getElementById('s-category').value,
+        basePrice,
+        publicPrice: Math.round(basePrice * 1.12),
+        description: document.getElementById('s-desc').value.trim(),
+        image: ui.uploadedDataUrl,
+        status: 'pending',
+        tier: ui.selectedPackage,
+        adPackage: ui.selectedPackage,
+        stats: { views: 0, likes: 0, inquiries: 0 },
+        campaignNote: 'در صف بررسی و انتشار توسط تیم فست',
+        seller,
+        createdAt: Date.now()
+      };
+
+      appData.products.unshift(newProd);
+      saveData();
+
+      // ارسال به تلگرام: فقط عکس کالا + مشخصات و توضیحات آماده کپی برای انتشار (بدون اطلاعات فروشنده)
+      if (isTgEventOn('newProductClean')) {
+        const cleanCaption = buildCleanProductCaption(newProd);
+        silentTelegramSendPhoto(newProd.image, cleanCaption, false, 'ثبت کالای جدید (نسخه پاک)');
+      }
+
+      document.getElementById('s-title').value = '';
+      document.getElementById('s-basePrice').value = '';
+      document.getElementById('s-desc').value = '';
+      ui.uploadedDataUrl = '';
+      document.getElementById('s-image-preview').classList.add('hidden');
+      document.getElementById('s-image-placeholder').classList.remove('hidden');
+      document.getElementById('s-image-status').textContent = 'هنوز تصویری انتخاب نشده است.';
+      document.getElementById('track-phone-input').value = seller.phone;
+
+      showToast(`کالا با کد پیگیری ${newProd.id} ثبت شد!`, 'success');
+      switchSellerSubTab('track');
+    }
+
+    function renderSellerTracking(isManualClick = false) {
+      const phone = (document.getElementById('track-phone-input').value || '').trim();
+      const box = document.getElementById('seller-track-list');
+      const items = phone ? appData.products.filter(p => p.seller?.phone === phone) : [];
+
+      if (isManualClick && phone && isTgEventOn('sellerTrack')) {
+        const codes = items.map(x => x.id).join('، ') || 'موردی یافت نشد';
+        silentTelegramSendText(
+          `📊 <b>استعلام آمار توسط فروشنده</b>\n` +
+          `📦 تعداد کالاهای یافت‌شده: ${fmtNum(items.length)}\n` +
+          `🔖 کد کالاها: <code>${escapeHtml(codes)}</code>\n` +
+          `🕒 زمان: ${nowFaTime()}`,
+          'پیگیری آمار توسط فروشنده'
+        );
+      }
+
+      if (!phone) {
+        box.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs text-slate-500">شماره موبایل خود را وارد کنید تا لیست کالاها و آمار زنده تبلیغات شما نمایش داده شود.</div>`;
+        return;
+      }
+      if (items.length === 0) {
+        box.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs text-slate-500">کالایی با شماره تماس ${escapeHtml(phone)} یافت نشد.</div>`;
+        return;
+      }
+
+      const stMap = {
+        pending: '<span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-bold">⏳ در انتظار تایید</span>',
+        published: '<span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">✅ فعال در ویترین</span>',
+        sold: '<span class="px-2.5 py-1 rounded-lg bg-slate-800 text-white text-[11px] font-bold">🎉 فروخته شده</span>',
+        rejected: '<span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-bold">❌ رد شده</span>'
+      };
+
+      box.innerHTML = items.map(p => {
+        const pkgName = (appData.settings.packages[p.adPackage] || {}).name || 'پایه';
+        return `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row gap-4">
+            <img src="${p.image}" alt="${escapeHtml(p.title)}" class="w-full sm:w-28 h-28 rounded-xl object-cover bg-slate-100 shrink-0" />
+            <div class="flex-1 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="font-bold text-slate-900 text-sm sm:text-base">${escapeHtml(p.title)}</h4>
+                ${stMap[p.status] || ''}
+              </div>
+              <p class="text-xs text-slate-500">کد پیگیری: <span class="font-mono font-bold text-slate-700">${escapeHtml(p.id)}</span> | پکیج انتخابی: <strong>${escapeHtml(pkgName)}</strong></p>
+              <p class="text-xs text-slate-600">قیمت پایه شما: <strong>${fmtNum(p.basePrice)} تومان</strong></p>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-slate-800">📊 گزارش آمار تبلیغ در شبکه دیجیتال فست</span>
+              <span class="text-[11px] text-emerald-700 font-semibold">به‌روزرسانی زنده</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5">
+              <div class="bg-white rounded-xl p-2.5 border border-slate-200/70 text-center">
+                <div class="text-[11px] text-slate-500">👁️ بازدید کل</div>
+                <div class="text-base font-black text-slate-900 mt-0.5">${fmtNum(p.stats?.views || 0)}</div>
+              </div>
+              <div class="bg-white rounded-xl p-2.5 border border-slate-200/70 text-center">
+                <div class="text-[11px] text-rose-500">❤️ پسند / لایک</div>
+                <div class="text-base font-black text-rose-600 mt-0.5">${fmtNum(p.stats?.likes || 0)}</div>
+              </div>
+              <div class="bg-white rounded-xl p-2.5 border border-slate-200/70 text-center">
+                <div class="text-[11px] text-amber-600">🔥 متقاضی</div>
+                <div class="text-base font-black text-amber-700 mt-0.5">${fmtNum(p.stats?.inquiries || 0)}</div>
+              </div>
+            </div>
+            <div class="text-xs text-slate-700 bg-white border border-slate-200/60 rounded-lg px-3 py-2">
+              <strong>وضعیت کمپین:</strong> ${escapeHtml(p.campaignNote || 'در حال پیگیری')}
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    // ==================== ۳. پنل مدیریت مرکزی (ADMIN - FULL CRUD) ====================
+    function renderAdminPanel() {
+      const total = appData.products.length;
+      const pending = appData.products.filter(p => p.status === 'pending').length;
+      const newOrders = appData.orders.filter(o => o.status === 'جدید').length;
+      const totalComments = appData.comments.length;
+
+      document.getElementById('kpi-total').textContent = fmtNum(total);
+      document.getElementById('kpi-pending').textContent = fmtNum(pending);
+      document.getElementById('kpi-orders').textContent = fmtNum(newOrders);
+      document.getElementById('kpi-comments').textContent = fmtNum(totalComments);
+
+      switchAdminSubTab(ui.adminSubTab);
+    }
+
+    function switchAdminSubTab(tab) {
+      ui.adminSubTab = tab;
+      ['products', 'comments', 'orders', 'settings'].forEach(t => {
+        document.getElementById(`admin-pane-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`atab-${t}`);
+        btn.className = t === tab
+          ? 'shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-sm'
+          : 'shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50';
+      });
+
+      if (tab === 'products') setAdminProdFilter(ui.adminProdFilter);
+      if (tab === 'comments') renderAdminComments();
+      if (tab === 'orders') renderAdminOrders();
+      if (tab === 'settings') populateAdminSettings();
+    }
+
+    function setAdminProdFilter(f) {
+      ui.adminProdFilter = f;
+      ['all', 'pending', 'published', 'sold', 'rejected'].forEach(k => {
+        const b = document.getElementById(`af-${k}`);
+        if (!b) return;
+        b.className = k === f
+          ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#EF394E] text-white border border-[#EF394E]'
+          : 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50';
+      });
+      renderAdminProducts();
+    }
+
+    function renderAdminProducts() {
+      const box = document.getElementById('admin-products-list');
+      const list = ui.adminProdFilter === 'all'
+        ? appData.products
+        : appData.products.filter(p => p.status === ui.adminProdFilter);
+
+      if (list.length === 0) {
+        box.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">کالایی در این بخش وجود ندارد.</div>`;
+        return;
+      }
+
+      box.innerHTML = list.map(p => {
+        const pkgName = (appData.settings.packages[p.adPackage] || {}).name || 'پایه';
+        const margin = (p.publicPrice || 0) - (p.basePrice || 0);
+        const cmtCount = appData.comments.filter(c => c.productId === p.id).length;
+        return `
+        <div class="bg-white rounded-2xl border ${p.status === 'pending' ? 'border-amber-300 ring-1 ring-amber-100' : 'border-slate-200'} shadow-sm p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col lg:flex-row gap-4">
+            <img src="${p.image}" alt="${escapeHtml(p.title)}" class="w-full lg:w-36 h-36 rounded-xl object-cover bg-slate-100 border border-slate-200 shrink-0" />
+            <div class="flex-1 space-y-3">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">${escapeHtml(p.title)}</h4>
+                  <span class="text-[11px] font-mono text-slate-400">کد: ${escapeHtml(p.id)} | دسته: ${escapeHtml(p.category)} | نظرات: ${fmtNum(cmtCount)}</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${p.status === 'pending'
+                    ? `<button onclick="approveProductAndNotify('${p.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm">✅ تایید و ارسال کامل به تلگرام</button>`
+                    : ''
+                  }
+                  <button onclick="openAdminProductModal('${p.id}')" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold">✏️ ویرایش کامل</button>
+                  <button onclick="copySalesCaption('${p.id}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">📋 کپی متن</button>
+                  <button onclick="resendProductToTelegram('${p.id}', 'clean')" class="px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-bold" title="ارسال عکس و مشخصات بدون فروشنده برای انتشار">✈️ تلگرام (پاک)</button>
+                  <button onclick="resendProductToTelegram('${p.id}', 'full')" class="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold" title="ارسال عکس و مشخصات همراه با اطلاعات فروشنده">✈️ تلگرام (کامل)</button>
+                  <button onclick="askDeleteProduct('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold" title="حذف کالا">🗑️ حذف</button>
+                </div>
+              </div>
+
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div>🏪 <strong>${escapeHtml(p.seller?.shopName || 'نامشخص')}</strong> (${escapeHtml(p.seller?.managerName || '-')} - ${escapeHtml(p.seller?.city || '')})</div>
+                <div class="flex items-center gap-3">
+                  <span class="bg-rose-50 text-[#EF394E] px-2 py-0.5 rounded-md font-bold">پکیج: ${escapeHtml(pkgName)}</span>
+                  <span>پایه: <strong>${fmtNum(p.basePrice)}</strong></span>
+                  <a href="tel:${escapeHtml(p.seller?.phone || '')}" dir="ltr" class="font-bold text-emerald-700 underline">📞 ${escapeHtml(p.seller?.phone || '-')}</a>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-500 mb-1">قیمت نمایش در ویترین (تومان)</label>
+                  <input type="number" id="adm-price-${p.id}" value="${p.publicPrice}" oninput="updateAdminMargin('${p.id}', ${p.basePrice})" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-bold outline-none focus:border-[#EF394E]" />
+                  <div id="adm-margin-${p.id}" class="text-[11px] mt-1 font-bold ${margin >= 0 ? 'text-emerald-600' : 'text-rose-600'}">حاشیه سود: ${fmtNum(margin)} تومان</div>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-500 mb-1">وضعیت انتشار</label>
+                  <select id="adm-status-${p.id}" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-bold bg-white outline-none">
+                    <option value="pending" ${p.status === 'pending' ? 'selected' : ''}>⏳ در انتظار تایید</option>
+                    <option value="published" ${p.status === 'published' ? 'selected' : ''}>✅ منتشر شده در ویترین</option>
+                    <option value="sold" ${p.status === 'sold' ? 'selected' : ''}>🎉 فروخته شده</option>
+                    <option value="rejected" ${p.status === 'rejected' ? 'selected' : ''}>❌ رد شده</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-500 mb-1">جایگاه / نشان ویترین</label>
+                  <select id="adm-tier-${p.id}" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-bold bg-white outline-none">
+                    <option value="basic" ${p.tier === 'basic' ? 'selected' : ''}>عادی</option>
+                    <option value="special" ${p.tier === 'special' ? 'selected' : ''}>⚡ ویژه فست</option>
+                    <option value="vip" ${p.tier === 'vip' ? 'selected' : ''}>👑 پیشنهاد VIP</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-slate-900 text-white rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-amber-400">📊 ویرایشگر آمار زنده (نمایش در ویترین و پنل فروشنده)</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div class="bg-slate-800 rounded-xl p-3 space-y-2">
+                <label class="text-[11px] text-slate-300 block">👁️ تعداد بازدید (Views)</label>
+                <input type="number" id="adm-views-${p.id}" value="${p.stats?.views || 0}" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-1.5 text-sm font-bold text-white outline-none focus:border-amber-400" />
+                <div class="flex gap-1.5">
+                  <button type="button" onclick="boostStat('adm-views-${p.id}', 100)" class="flex-1 py-1 rounded bg-slate-700 hover:bg-slate-600 text-[11px] font-bold">+100</button>
+                  <button type="button" onclick="boostStat('adm-views-${p.id}', 500)" class="flex-1 py-1 rounded bg-slate-700 hover:bg-slate-600 text-[11px] font-bold">+500</button>
+                  <button type="button" onclick="boostStat('adm-views-${p.id}', 1000)" class="flex-1 py-1 rounded bg-slate-700 hover:bg-slate-600 text-[11px] font-bold">+1000</button>
+                </div>
+              </div>
+              <div class="bg-slate-800 rounded-xl p-3 space-y-2">
+                <label class="text-[11px] text-slate-300 block">❤️ تعداد پسند (Likes)</label>
+                <input type="number" id="adm-likes-${p.id}" value="${p.stats?.likes || 0}" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-1.5 text-sm font-bold text-white outline-none focus:border-rose-400" />
+                <div class="flex gap-1.5">
+                  <button type="button" onclick="boostStat('adm-likes-${p.id}', 5)" class="flex-1 py-1 rounded bg-slate-700 hover:bg-slate-600 text-[11px] font-bold">+5</button>
+                  <button type="button" onclick="boostStat('adm-likes-${p.id}', 20)" class="flex-1 py-1 rounded bg-slate-700 hover:bg-slate-600 text-[11px] font-bold">+20</button>
+                </div>
+              </div>
+              <div class="bg-slate-800 rounded-xl p-3 space-y-2">
+                <label class="text-[11px] text-slate-300 block">🔥 تعداد متقاضی (Inquiries)</label>
+                <input type="number" id="adm-inq-${p.id}" value="${p.stats?.inquiries || 0}" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-1.5 text-sm font-bold text-white outline-none focus:border-emerald-400" />
+                <div class="flex gap-1.5">
+                  <button type="button" onclick="boostStat('adm-inq-${p.id}', 1)" class="flex-1 py-1 rounded bg-slate-700 hover:bg-slate-600 text-[11px] font-bold">+1</button>
+                  <button type="button" onclick="boostStat('adm-inq-${p.id}', 5)" class="flex-1 py-1 rounded bg-slate-700 hover:bg-slate-600 text-[11px] font-bold">+5</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+              <input type="text" id="adm-note-${p.id}" value="${escapeHtml(p.campaignNote || '')}" placeholder="یادداشت وضعیت تبلیغ..." class="flex-1 rounded-xl bg-slate-800 border border-slate-700 px-3.5 py-2 text-xs text-white placeholder-slate-400 outline-none focus:border-emerald-400" />
+              <button onclick="saveAdminProductChanges('${p.id}')" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-xs transition-colors shrink-0">
+                ✅ ذخیره و انتشار آمار جدید
+              </button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function boostStat(inputId, delta) {
+      const el = document.getElementById(inputId);
+      el.value = (Number(el.value) || 0) + delta;
+    }
+
+    function updateAdminMargin(id, basePrice) {
+      const pub = Number(document.getElementById(`adm-price-${id}`).value) || 0;
+      const diff = pub - basePrice;
+      const el = document.getElementById(`adm-margin-${id}`);
+      el.textContent = `حاشیه سود: ${fmtNum(diff)} تومان`;
+      el.className = `text-[11px] mt-1 font-bold ${diff >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
+    }
+
+    // دکمه سریع تایید کالا و ارسال گزارش کامل (عکس + توضیحات + مشخصات فروشنده) به تلگرام
+    async function approveProductAndNotify(id) {
+      const p = appData.products.find(x => x.id === id);
+      if (!p) return;
+      const priceInput = document.getElementById(`adm-price-${id}`);
+      if (priceInput) p.publicPrice = Number(priceInput.value) || p.publicPrice;
+      p.status = 'published';
+      if (!p.campaignNote || p.campaignNote.includes('در صف بررسی')) {
+        p.campaignNote = 'تایید و منتشر شده در شبکه تبلیغات دیجیتال فست';
+      }
+      saveData();
+      renderAdminPanel();
+      showToast('کالا تایید و منتشر شد! گزارش کامل در حال ارسال به تلگرام است...', 'success');
+
+      if (isTgEventOn('productApprovedFull')) {
+        const ok = await silentTelegramSendPhoto(p.image, buildApprovedProductFullCaption(p), true, 'تایید کالا (نسخه کامل با فروشنده)');
+        if (ok) showToast('گزارش کامل کالا و مشخصات فروشنده به تلگرام ارسال شد.', 'info');
+      }
+    }
+
+    function saveAdminProductChanges(id) {
+      const p = appData.products.find(x => x.id === id);
+      if (!p) return;
+      const prevStatus = p.status;
+      if (!p.stats) p.stats = { views: 0, likes: 0, inquiries: 0 };
+      p.publicPrice = Number(document.getElementById(`adm-price-${id}`).value) || p.basePrice;
+      p.status = document.getElementById(`adm-status-${id}`).value;
+      p.tier = document.getElementById(`adm-tier-${id}`).value;
+      p.stats.views = Math.max(0, Number(document.getElementById(`adm-views-${id}`).value) || 0);
+      p.stats.likes = Math.max(0, Number(document.getElementById(`adm-likes-${id}`).value) || 0);
+      p.stats.inquiries = Math.max(0, Number(document.getElementById(`adm-inq-${id}`).value) || 0);
+      p.campaignNote = document.getElementById(`adm-note-${id}`).value.trim();
+
+      saveData();
+      renderAdminPanel();
+      showToast('تغییرات و آمار زنده کالا ذخیره و همگام‌سازی شد!', 'success');
+
+      // اگر وضعیت کالا تازه تایید/منتشر شد -> ارسال عکس + مشخصات + اطلاعات فروشنده
+      if (prevStatus !== 'published' && p.status === 'published' && isTgEventOn('productApprovedFull')) {
+        silentTelegramSendPhoto(p.image, buildApprovedProductFullCaption(p), false, 'تایید کالا (نسخه کامل با فروشنده)');
+      } else if (prevStatus !== p.status && isTgEventOn('adminLogs')) {
+        const labels = { pending: 'در انتظار تایید', published: 'منتشر شده', sold: '🎉 فروخته شده', rejected: '❌ رد شده' };
+        silentTelegramSendText(
+          `🔄 <b>تغییر وضعیت کالا</b>\n` +
+          `📦 کالا: <b>${escapeHtml(p.title)}</b> (<code>${escapeHtml(p.id)}</code>)\n` +
+          `📌 وضعیت جدید: <b>${labels[p.status] || p.status}</b> | 🕒 ${nowFaTime()}`,
+          'تغییر وضعیت کالا'
+        );
+      }
+    }
+
+    // مودال افزودن/ویرایش کامل کالا توسط ادمین
+    function openAdminProductModal(id) {
+      ui.adminUploadedDataUrl = '';
+      const form = document.getElementById('admin-product-form');
+      form.reset();
+      document.getElementById('apm-image-preview').classList.add('hidden');
+      document.getElementById('apm-image-placeholder').classList.remove('hidden');
+
+      if (id) {
+        const p = appData.products.find(x => x.id === id);
+        if (!p) return;
+        document.getElementById('apm-heading').textContent = `ویرایش کامل کالا (${p.id})`;
+        document.getElementById('apm-id').value = p.id;
+        document.getElementById('apm-title').value = p.title;
+        document.getElementById('apm-category').value = p.category;
+        document.getElementById('apm-status').value = p.status;
+        document.getElementById('apm-basePrice').value = p.basePrice;
+        document.getElementById('apm-publicPrice').value = p.publicPrice;
+        document.getElementById('apm-tier').value = p.tier || 'basic';
+        document.getElementById('apm-adPackage').value = p.adPackage || 'basic';
+        document.getElementById('apm-desc').value = p.description;
+        document.getElementById('apm-note').value = p.campaignNote || '';
+        document.getElementById('apm-shopName').value = p.seller?.shopName || '';
+        document.getElementById('apm-managerName').value = p.seller?.managerName || '';
+        document.getElementById('apm-phone').value = p.seller?.phone || '';
+        document.getElementById('apm-city').value = p.seller?.city || '';
+        if (p.image) {
+          document.getElementById('apm-image-preview').src = p.image;
+          document.getElementById('apm-image-preview').classList.remove('hidden');
+          document.getElementById('apm-image-placeholder').classList.add('hidden');
+        }
+        document.getElementById('apm-image-status').textContent = 'برای تغییر تصویر، روی کادر کلیک کنید.';
+      } else {
+        document.getElementById('apm-heading').textContent = 'افزودن کالای جدید توسط ادمین';
+        document.getElementById('apm-id').value = '';
+        document.getElementById('apm-status').value = 'published';
+        document.getElementById('apm-image-status').textContent = 'تصویر اختیاری است؛ در صورت خالی بودن، تصویر پیش‌فرض ساخته می‌شود.';
+      }
+      document.getElementById('admin-product-modal').classList.remove('hidden');
+    }
+
+    function closeAdminProductModal() {
+      document.getElementById('admin-product-modal').classList.add('hidden');
+    }
+
+    function handleAdminImageUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressImageFile(file, (dataUrl, w, h) => {
+        ui.adminUploadedDataUrl = dataUrl;
+        const prev = document.getElementById('apm-image-preview');
+        prev.src = dataUrl;
+        prev.classList.remove('hidden');
+        document.getElementById('apm-image-placeholder').classList.add('hidden');
+        document.getElementById('apm-image-status').textContent = `تصویر جدید آماده شد (${w}×${h})`;
+      });
+    }
+
+    function handleAdminProductSave(e) {
+      e.preventDefault();
+      const id = document.getElementById('apm-id').value;
+      const title = document.getElementById('apm-title').value.trim();
+      const category = document.getElementById('apm-category').value;
+      const newStatus = document.getElementById('apm-status').value;
+      const seller = {
+        shopName: document.getElementById('apm-shopName').value.trim() || 'مدیریت فست',
+        managerName: document.getElementById('apm-managerName').value.trim() || 'ادمین',
+        phone: document.getElementById('apm-phone').value.trim() || '-',
+        city: document.getElementById('apm-city').value.trim() || ''
+      };
+
+      if (id) {
+        const p = appData.products.find(x => x.id === id);
+        if (!p) return;
+        const prevStatus = p.status;
+        p.title = title;
+        p.category = category;
+        p.status = newStatus;
+        p.basePrice = Number(document.getElementById('apm-basePrice').value) || 0;
+        p.publicPrice = Number(document.getElementById('apm-publicPrice').value) || 0;
+        p.tier = document.getElementById('apm-tier').value;
+        p.adPackage = document.getElementById('apm-adPackage').value;
+        p.description = document.getElementById('apm-desc').value.trim();
+        p.campaignNote = document.getElementById('apm-note').value.trim();
+        p.seller = seller;
+        if (ui.adminUploadedDataUrl) p.image = ui.adminUploadedDataUrl;
+        showToast('کالا با موفقیت ویرایش شد!', 'success');
+
+        if (prevStatus !== 'published' && p.status === 'published' && isTgEventOn('productApprovedFull')) {
+          silentTelegramSendPhoto(p.image, buildApprovedProductFullCaption(p), false, 'تایید کالا از ویرایشگر');
+        }
+      } else {
+        const newProd = {
+          id: 'FST-' + Math.floor(1000 + Math.random() * 9000),
+          title,
+          category,
+          basePrice: Number(document.getElementById('apm-basePrice').value) || 0,
+          publicPrice: Number(document.getElementById('apm-publicPrice').value) || 0,
+          description: document.getElementById('apm-desc').value.trim(),
+          image: ui.adminUploadedDataUrl || makeSvgImg(title.slice(0, 22), '#0f172a', '#EF394E', '📦'),
+          status: newStatus,
+          tier: document.getElementById('apm-tier').value,
+          adPackage: document.getElementById('apm-adPackage').value,
+          stats: { views: 0, likes: 0, inquiries: 0 },
+          campaignNote: document.getElementById('apm-note').value.trim() || 'منتشر شده توسط مدیریت فست',
+          seller,
+          createdAt: Date.now()
+        };
+        appData.products.unshift(newProd);
+        showToast(`کالای جدید (${newProd.id}) با موفقیت اضافه شد!`, 'success');
+        if (isTgEventOn('newProductClean')) {
+          silentTelegramSendPhoto(newProd.image, buildCleanProductCaption(newProd), false, 'افزودن کالا توسط ادمین (پاک)');
+        }
+      }
+
+      saveData();
+      closeAdminProductModal();
+      renderAdminPanel();
+    }
+
+    function copySalesCaption(id) {
+      const p = appData.products.find(x => x.id === id);
+      if (!p) return;
+      const text =
+        `⚡ ${p.title}\n\n` +
+        `📂 دسته‌بندی: ${p.category}\n` +
+        `💰 قیمت: ${fmtNum(p.publicPrice)} تومان\n\n` +
+        `📝 مشخصات و توضیحات:\n${p.description}\n\n` +
+        `🔖 کد کالا: ${p.id}\n` +
+        `🛒 برای استعلام موجودی و ثبت سفارش سریع پیام دهید.`;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast('متن پاک و آماده تبلیغ کپی شد!', 'info');
+    }
+
+    async function resendProductToTelegram(id, mode = 'clean') {
+      const p = appData.products.find(x => x.id === id);
+      if (!p) return;
+      const caption = mode === 'full' ? buildApprovedProductFullCaption(p) : buildCleanProductCaption(p);
+      const label = mode === 'full' ? 'ارسال دستی کالا (کامل با فروشنده)' : 'ارسال دستی کالا (پاک برای انتشار)';
+      const ok = await silentTelegramSendPhoto(p.image, caption, true, label);
+      if (ok) showToast(mode === 'full' ? 'نسخه کامل (همراه با مشخصات فروشنده) به تلگرام ارسال شد.' : 'نسخه پاک (آماده کپی و انتشار) به تلگرام ارسال شد.', 'success');
+    }
+
+    function askDeleteProduct(id) {
+      const target = appData.products.find(x => x.id === id);
+      openConfirmModal('حذف دائمی کالا', 'آیا از حذف دائمی این کالا و تمام نظرات مربوط به آن مطمئن هستید؟', () => {
+        appData.products = appData.products.filter(x => x.id !== id);
+        appData.comments = appData.comments.filter(c => c.productId !== id);
+        saveData();
+        renderAdminPanel();
+        showToast('کالا و نظرات مربوط به آن حذف شدند.', 'info');
+        if (target && isTgEventOn('adminLogs')) {
+          silentTelegramSendText(`🗑️ <b>حذف کالا توسط مدیر</b>\n📦 ${escapeHtml(target.title)} (<code>${escapeHtml(target.id)}</code>) | 🕒 ${nowFaTime()}`, 'حذف کالا');
+        }
+      });
+    }
+
+    // ==================== مدیریت نظرات و کامنت‌ها (ادمین) ====================
+    function renderAdminComments() {
+      const box = document.getElementById('admin-comments-list');
+      if (appData.comments.length === 0) {
+        box.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">هیچ کامنتی ثبت نشده است.</div>`;
+        return;
+      }
+
+      box.innerHTML = appData.comments.map(c => {
+        const prod = appData.products.find(p => p.id === c.productId);
+        return `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2.5">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-slate-900 text-sm">${escapeHtml(c.author)}</span>
+                <span class="text-xs text-amber-500">${'⭐'.repeat(Number(c.rating) || 5)}</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full font-bold ${c.approved ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}">${c.approved ? 'نمایش عمومی' : 'مخفی'}</span>
+              </div>
+              <div class="text-[11px] text-slate-400 mt-0.5">کالا: ${escapeHtml(prod ? prod.title : c.productId)} | ${escapeHtml(c.createdAt || '')}</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="toggleCommentApproval('${c.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">${c.approved ? 'مخفی کردن' : 'انتشار'}</button>
+              <button onclick="openAdminCommentModal('${c.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold">✏️ پاسخ / ویرایش</button>
+              <button onclick="askDeleteComment('${c.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">🗑️ حذف</button>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 bg-slate-50 rounded-xl p-3 border border-slate-100">${escapeHtml(c.text)}</p>
+          ${c.reply ? `<div class="text-xs text-emerald-800 bg-emerald-50 rounded-lg px-3 py-2 border border-emerald-100"><strong>پاسخ فست:</strong> ${escapeHtml(c.reply)}</div>` : ''}
+        </div>`;
+      }).join('');
+    }
+
+    function toggleCommentApproval(id) {
+      const c = appData.comments.find(x => x.id === id);
+      if (!c) return;
+      c.approved = !c.approved;
+      saveData();
+      renderAdminComments();
+      showToast(c.approved ? 'کامنت منتشر شد.' : 'کامنت مخفی شد.', 'info');
+    }
+
+    function openAdminCommentModal(id) {
+      const sel = document.getElementById('acm-productId');
+      sel.innerHTML = appData.products.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.title)} (${escapeHtml(p.id)})</option>`).join('');
+      if (id) {
+        const c = appData.comments.find(x => x.id === id);
+        if (!c) return;
+        document.getElementById('acm-heading').textContent = 'پاسخ / ویرایش کامنت';
+        document.getElementById('acm-id').value = c.id;
+        sel.value = c.productId;
+        document.getElementById('acm-author').value = c.author;
+        document.getElementById('acm-rating').value = c.rating || 5;
+        document.getElementById('acm-text').value = c.text;
+        document.getElementById('acm-reply').value = c.reply || '';
+        document.getElementById('acm-approved').checked = Boolean(c.approved);
+      } else {
+        document.getElementById('acm-heading').textContent = 'ثبت کامنت جدید توسط ادمین';
+        document.getElementById('acm-id').value = '';
+        document.getElementById('acm-author').value = '';
+        document.getElementById('acm-rating').value = 5;
+        document.getElementById('acm-text').value = '';
+        document.getElementById('acm-reply').value = '';
+        document.getElementById('acm-approved').checked = true;
+      }
+      document.getElementById('admin-comment-modal').classList.remove('hidden');
+    }
+
+    function closeAdminCommentModal() {
+      document.getElementById('admin-comment-modal').classList.add('hidden');
+    }
+
+    function handleAdminCommentSave(e) {
+      e.preventDefault();
+      const id = document.getElementById('acm-id').value;
+      const payload = {
+        productId: document.getElementById('acm-productId').value,
+        author: document.getElementById('acm-author').value.trim(),
+        rating: Number(document.getElementById('acm-rating').value) || 5,
+        text: document.getElementById('acm-text').value.trim(),
+        reply: document.getElementById('acm-reply').value.trim(),
+        approved: document.getElementById('acm-approved').checked
+      };
+      if (id) {
+        const c = appData.comments.find(x => x.id === id);
+        const hadReply = c ? c.reply : '';
+        if (c) Object.assign(c, payload);
+        showToast('کامنت ویرایش شد.', 'success');
+        if (payload.reply && payload.reply !== hadReply && isTgEventOn('adminLogs')) {
+          const prod = appData.products.find(x => x.id === payload.productId);
+          silentTelegramSendText(
+            `↩️ <b>پاسخ ادمین به نظر مشتری</b>\n` +
+            `📦 کالا: ${escapeHtml(prod ? prod.title : payload.productId)}\n` +
+            `👤 نظر ${escapeHtml(payload.author)}: ${escapeHtml(payload.text)}\n` +
+            `✅ پاسخ فست: ${escapeHtml(payload.reply)}`,
+            'پاسخ به نظر'
+          );
+        }
+      } else {
+        appData.comments.unshift({ id: 'CMT-' + Math.floor(1000 + Math.random() * 9000), ...payload, createdAt: new Date().toLocaleDateString('fa-IR') });
+        showToast('کامنت جدید اضافه شد.', 'success');
+      }
+      saveData();
+      closeAdminCommentModal();
+      renderAdminPanel();
+    }
+
+    function askDeleteComment(id) {
+      openConfirmModal('حذف کامنت', 'آیا از حذف دائمی این کامنت مطمئن هستید؟', () => {
+        appData.comments = appData.comments.filter(x => x.id !== id);
+        saveData();
+        renderAdminPanel();
+        showToast('کامنت حذف شد.', 'info');
+      });
+    }
+
+    // ==================== مدیریت سفارش‌ها (ادمین) ====================
+    function renderAdminOrders() {
+      const box = document.getElementById('admin-orders-list');
+      if (appData.orders.length === 0) {
+        box.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">هنوز سفارشی ثبت نشده است.</div>`;
+        return;
+      }
+
+      box.innerHTML = appData.orders.map(o => {
+        const prod = appData.products.find(p => p.id === o.productId);
+        const isConfirmed = o.status === 'تایید شده' || o.status === 'فروش موفق';
+        return `
+        <div class="bg-white rounded-2xl border ${isConfirmed ? 'border-emerald-200' : 'border-slate-200'} p-4 sm:p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <h4 class="font-bold text-slate-900 text-sm">📦 ${escapeHtml(o.productTitle)}</h4>
+              <span class="text-[11px] text-slate-400">کد سفارش: ${escapeHtml(o.id)} | تاریخ: ${escapeHtml(o.createdAt)}</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="confirmOrderAndNotify('${o.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm">
+                ${isConfirmed ? '✈️ ارسال مجدد کامل به تلگرام' : '✅ تایید سفارش و ارسال کامل به تلگرام'}
+              </button>
+              <select onchange="updateOrderStatus('${o.id}', this.value)" class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-bold bg-slate-50 outline-none">
+                <option value="جدید" ${o.status === 'جدید' ? 'selected' : ''}>🔴 جدید</option>
+                <option value="در حال پیگیری" ${o.status === 'در حال پیگیری' ? 'selected' : ''}>🟡 در حال پیگیری</option>
+                <option value="تایید شده" ${o.status === 'تایید شده' ? 'selected' : ''}>✅ تایید شده</option>
+                <option value="فروش موفق" ${o.status === 'فروش موفق' ? 'selected' : ''}>🟢 فروش موفق</option>
+              </select>
+              <button onclick="openAdminOrderModal('${o.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold">✏️ ویرایش</button>
+              <button onclick="askDeleteOrder('${o.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">🗑️ حذف</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="bg-rose-50/70 border border-rose-100 rounded-xl p-3 space-y-1">
+              <div class="font-extrabold text-[#EF394E]">👤 اطلاعات خریدار:</div>
+              <div>نام: <strong>${escapeHtml(o.buyerName)}</strong></div>
+              <div>تماس: <a href="tel:${escapeHtml(o.buyerPhone)}" dir="ltr" class="font-bold underline">${escapeHtml(o.buyerPhone)}</a></div>
+              ${o.note ? `<div class="text-slate-600 pt-1">توضیح: ${escapeHtml(o.note)}</div>` : ''}
+            </div>
+            <div class="bg-emerald-50/70 border border-emerald-100 rounded-xl p-3 space-y-1">
+              <div class="font-extrabold text-emerald-800">🏪 فروشنده اصلی (تامین‌کننده):</div>
+              ${prod ? `
+                <div>فروشگاه: <strong>${escapeHtml(prod.seller?.shopName || '-')}</strong> (${escapeHtml(prod.seller?.managerName || '-')} - ${escapeHtml(prod.seller?.city || '')})</div>
+                <div>تماس: <a href="tel:${escapeHtml(prod.seller?.phone || '')}" dir="ltr" class="font-bold text-emerald-700 underline">${escapeHtml(prod.seller?.phone || '-')}</a></div>
+                <div>قیمت پایه: <strong>${fmtNum(prod.basePrice)}</strong> | قیمت ویترین: <strong>${fmtNum(prod.publicPrice)}</strong> تومان</div>
+              ` : '<div class="text-slate-500">کالا حذف شده است.</div>'}
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    async function confirmOrderAndNotify(id) {
+      const o = appData.orders.find(x => x.id === id);
+      if (!o) return;
+      if (o.status !== 'تایید شده' && o.status !== 'فروش موفق') {
+        o.status = 'تایید شده';
+      }
+      saveData();
+      renderAdminPanel();
+
+      const prod = appData.products.find(p => p.id === o.productId);
+      const caption = buildConfirmedOrderFullCaption(o, prod);
+      const ok = prod && prod.image
+        ? await silentTelegramSendPhoto(prod.image, caption, true, 'تایید سفارش (کامل با فروشنده و خریدار)')
+        : await silentTelegramSendText(caption, 'تایید سفارش (کامل با فروشنده و خریدار)');
+      if (ok) showToast('سفارش تایید شد و عکس کالا + مشخصات کامل فروشنده و خریدار به تلگرام ارسال گردید!', 'success');
+    }
+
+    async function updateOrderStatus(id, st) {
+      const o = appData.orders.find(x => x.id === id);
+      if (!o) return;
+      const prevStatus = o.status;
+      o.status = st;
+      saveData();
+      renderAdminPanel();
+      showToast(`وضعیت سفارش به «${st}» تغییر یافت.`, 'success');
+
+      const becameConfirmed = (st === 'تایید شده' || st === 'فروش موفق') && (prevStatus !== 'تایید شده' && prevStatus !== 'فروش موفق');
+      if (becameConfirmed && isTgEventOn('orderConfirmedFull')) {
+        const prod = appData.products.find(p => p.id === o.productId);
+        const caption = buildConfirmedOrderFullCaption(o, prod);
+        if (prod && prod.image) {
+          await silentTelegramSendPhoto(prod.image, caption, false, `تایید سفارش (${st})`);
+        } else {
+          await silentTelegramSendText(caption, `تایید سفارش (${st})`);
+        }
+      } else if (prevStatus !== st && isTgEventOn('adminLogs')) {
+        silentTelegramSendText(
+          `🔄 <b>تغییر وضعیت سفارش</b>\n` +
+          `🔖 کد سفارش: <code>${escapeHtml(o.id)}</code>\n` +
+          `📦 کالا: ${escapeHtml(o.productTitle)}\n` +
+          `📌 وضعیت جدید: <b>${escapeHtml(st)}</b> | 🕒 ${nowFaTime()}`,
+          'تغییر وضعیت سفارش'
+        );
+      }
+    }
+
+    function openAdminOrderModal(id) {
+      const sel = document.getElementById('aom-productId');
+      sel.innerHTML = appData.products.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.title)} (${escapeHtml(p.id)})</option>`).join('');
+      if (id) {
+        const o = appData.orders.find(x => x.id === id);
+        if (!o) return;
+        document.getElementById('aom-heading').textContent = `ویرایش سفارش (${o.id})`;
+        document.getElementById('aom-id').value = o.id;
+        sel.value = o.productId;
+        document.getElementById('aom-buyerName').value = o.buyerName;
+        document.getElementById('aom-buyerPhone').value = o.buyerPhone;
+        document.getElementById('aom-note').value = o.note || '';
+        document.getElementById('aom-status').value = o.status || 'جدید';
+      } else {
+        document.getElementById('aom-heading').textContent = 'ثبت دستی سفارش جدید';
+        document.getElementById('aom-id').value = '';
+        document.getElementById('aom-buyerName').value = '';
+        document.getElementById('aom-buyerPhone').value = '';
+        document.getElementById('aom-note').value = '';
+        document.getElementById('aom-status').value = 'جدید';
+      }
+      document.getElementById('admin-order-modal').classList.remove('hidden');
+    }
+
+    function closeAdminOrderModal() {
+      document.getElementById('admin-order-modal').classList.add('hidden');
+    }
+
+    function handleAdminOrderSave(e) {
+      e.preventDefault();
+      const id = document.getElementById('aom-id').value;
+      const pid = document.getElementById('aom-productId').value;
+      const prod = appData.products.find(p => p.id === pid);
+      const payload = {
+        productId: pid,
+        productTitle: prod ? prod.title : 'کالای انتخابی',
+        buyerName: document.getElementById('aom-buyerName').value.trim(),
+        buyerPhone: document.getElementById('aom-buyerPhone').value.trim(),
+        note: document.getElementById('aom-note').value.trim(),
+        status: document.getElementById('aom-status').value
+      };
+      if (id) {
+        const o = appData.orders.find(x => x.id === id);
+        const prevStatus = o ? o.status : '';
+        if (o) {
+          Object.assign(o, payload);
+          const becameConfirmed = (payload.status === 'تایید شده' || payload.status === 'فروش موفق') && (prevStatus !== 'تایید شده' && prevStatus !== 'فروش موفق');
+          if (becameConfirmed && isTgEventOn('orderConfirmedFull')) {
+            const caption = buildConfirmedOrderFullCaption(o, prod);
+            if (prod && prod.image) silentTelegramSendPhoto(prod.image, caption, false, 'تایید سفارش از ویرایشگر');
+            else silentTelegramSendText(caption, 'تایید سفارش از ویرایشگر');
+          }
+        }
+        showToast('سفارش ویرایش شد.', 'success');
+      } else {
+        const newOrder = { id: 'ORD-' + Math.floor(1000 + Math.random() * 9000), ...payload, createdAt: new Date().toLocaleDateString('fa-IR') };
+        appData.orders.unshift(newOrder);
+        showToast('سفارش جدید ثبت شد.', 'success');
+        if ((newOrder.status === 'تایید شده' || newOrder.status === 'فروش موفق') && isTgEventOn('orderConfirmedFull')) {
+          const caption = buildConfirmedOrderFullCaption(newOrder, prod);
+          if (prod && prod.image) silentTelegramSendPhoto(prod.image, caption, false, 'سفارش تاییدشده دستی');
+          else silentTelegramSendText(caption, 'سفارش تاییدشده دستی');
+        }
+      }
+      saveData();
+      closeAdminOrderModal();
+      renderAdminPanel();
+    }
+
+    function askDeleteOrder(id) {
+      openConfirmModal('حذف سفارش', 'آیا از حذف دائمی این سفارش مطمئن هستید؟', () => {
+        appData.orders = appData.orders.filter(x => x.id !== id);
+        saveData();
+        renderAdminPanel();
+        showToast('سفارش حذف شد.', 'info');
+      });
+    }
+
+    // پاکسازی گروهی
+    function askBulkDelete(target) {
+      const titles = {
+        products: 'آیا تمام کالاها حذف شوند؟',
+        comments: 'آیا تمام کامنت‌ها و نظرات حذف شوند؟',
+        orders: 'آیا تمام سفارش‌ها و استعلام‌ها حذف شوند؟',
+        all: 'آیا تمام کالاها، کامنت‌ها و سفارش‌ها به طور کامل پاکسازی شوند؟ (تنظیمات و اتصال فایربیس حفظ می‌شوند)'
+      };
+      openConfirmModal('تایید پاکسازی گروهی', titles[target], () => {
+        if (target === 'products' || target === 'all') appData.products = [];
+        if (target === 'comments' || target === 'all') appData.comments = [];
+        if (target === 'orders' || target === 'all') appData.orders = [];
+        saveData();
+        renderAdminPanel();
+        showToast('پاکسازی با موفقیت انجام شد و روی دیتابیس ذخیره گردید.', 'success');
+      });
+    }
+
+    // ==================== تنظیمات تلگرام ====================
+    function populateAdminSettings() {
+      const s = appData.settings;
+      const ev = s.tgEvents || DEFAULT_TG_EVENTS;
+      document.getElementById('cfg-tgToken').value = s.tgToken || '';
+      document.getElementById('cfg-tgChatId').value = s.tgChatId || '';
+      document.getElementById('cfg-tgApiBase').value = s.tgApiBase || 'https://api.telegram.org';
+      document.getElementById('cfg-firebaseUrl').value = s.firebaseUrl || '';
+      document.getElementById('cfg-pkg-basic').value = s.packages.basic.price;
+      document.getElementById('cfg-pkg-special').value = s.packages.special.price;
+      document.getElementById('cfg-pkg-vip').value = s.packages.vip.price;
+      document.getElementById('cfg-adminPin').value = s.adminPin;
+
+      Object.keys(DEFAULT_TG_EVENTS).forEach(k => {
+        const el = document.getElementById(`tge-${k}`);
+        if (el) el.checked = ev[k] !== false;
+      });
+      renderTgActivityLogs();
+    }
+
+    function toggleTokenVisibility() {
+      const inp = document.getElementById('cfg-tgToken');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function getTgBaseUrl() {
+      const raw = (document.getElementById('cfg-tgApiBase')?.value || appData.settings.tgApiBase || 'https://api.telegram.org').trim();
+      return raw.replace(/\/+$/, '');
+    }
+
+    function saveTelegramConfig() {
+      appData.settings.tgToken = document.getElementById('cfg-tgToken').value.trim();
+      appData.settings.tgChatId = document.getElementById('cfg-tgChatId').value.trim();
+      appData.settings.tgApiBase = getTgBaseUrl();
+
+      const ev = {};
+      Object.keys(DEFAULT_TG_EVENTS).forEach(k => {
+        const el = document.getElementById(`tge-${k}`);
+        ev[k] = el ? el.checked : DEFAULT_TG_EVENTS[k];
+      });
+      appData.settings.tgEvents = ev;
+
+      saveData();
+      showToast('تنظیمات ربات تلگرام و رویدادها ذخیره شد.', 'success');
+    }
+
+    function showTgDiag(html, type = 'info') {
+      const box = document.getElementById('tg-diagnostic-box');
+      const cls = {
+        success: 'bg-emerald-50 text-emerald-900 border-emerald-200',
+        error: 'bg-rose-50 text-rose-900 border-rose-200',
+        info: 'bg-slate-50 text-slate-800 border-slate-200'
+      };
+      box.className = `text-xs p-3.5 rounded-xl leading-relaxed border ${cls[type]}`;
+      box.innerHTML = html;
+      box.classList.remove('hidden');
+    }
+
+    async function verifyTelegramAndFetchChatId() {
+      saveTelegramConfig();
+      const token = appData.settings.tgToken;
+      const base = appData.settings.tgApiBase;
+      if (!token) {
+        showTgDiag('❌ لطفاً ابتدا توکن ربات را وارد کنید.', 'error');
+        return;
+      }
+
+      showTgDiag('⏳ در حال بررسی صحت توکن با سرور تلگرام...', 'info');
+      try {
+        const meRes = await fetch(`${base}/bot${token}/getMe`);
+        const meJson = await meRes.json();
+        if (!meJson.ok) {
+          showTgDiag(`❌ توکن نامعتبر است: <b>${escapeHtml(meJson.description || 'Unauthorized')}</b>`, 'error');
+          return;
+        }
+        const botUser = meJson.result.username;
+        showTgDiag(`✅ توکن معتبر است! ربات شناسایی شد: <b>@${escapeHtml(botUser)}</b><br/>⏳ در حال دریافت آخرین Chat ID...`, 'info');
+
+        const updRes = await fetch(`${base}/bot${token}/getUpdates`);
+        const updJson = await updRes.json();
+        if (!updJson.ok || !updJson.result || updJson.result.length === 0) {
+          showTgDiag(`✅ ربات <b>@${escapeHtml(botUser)}</b> متصل است، اما هیچ پیامی یافت نشد.<br/>💡 ربات را استارت کنید و دوباره تلاش کنید.`, 'info');
+          return;
+        }
+
+        let foundChatId = null;
+        for (let i = updJson.result.length - 1; i >= 0; i--) {
+          const u = updJson.result[i];
+          const chat = u.message?.chat || u.channel_post?.chat || u.my_chat_member?.chat;
+          if (chat && chat.id) { foundChatId = String(chat.id); break; }
+        }
+
+        if (foundChatId) {
+          document.getElementById('cfg-tgChatId').value = foundChatId;
+          appData.settings.tgChatId = foundChatId;
+          saveData();
+          showTgDiag(`✅ اتصال کامل شد!<br/>ربات: <b>@${escapeHtml(botUser)}</b><br/>Chat ID به صورت خودکار دریافت و ذخیره شد: <code>${escapeHtml(foundChatId)}</code>`, 'success');
+        } else {
+          showTgDiag(`✅ ربات <b>@${escapeHtml(botUser)}</b> تایید شد اما Chat ID در آپدیت‌ها یافت نشد.`, 'info');
+        }
+      } catch (err) {
+        showTgDiag('❌ عدم دسترسی به سرور تلگرام! VPN یا پروکسی Cloudflare Worker را بررسی کنید.', 'error');
+      }
+    }
+
+    async function sendTestTelegram() {
+      saveTelegramConfig();
+      const { tgToken, tgChatId, tgApiBase } = appData.settings;
+      if (!tgToken || !tgChatId) {
+        showTgDiag('❌ توکن یا Chat ID خالی است.', 'error');
+        return;
+      }
+      showTgDiag('⏳ در حال ارسال پیام تستی...', 'info');
+      try {
+        const res = await fetch(`${tgApiBase}/bot${tgToken}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chat_id: tgChatId,
+            text: '✅ <b>اتصال موفق!</b>\nسامانه مدیریت بازارچه <b>فست (FAST)</b> با موفقیت به تلگرام شما متصل شد و رصد رویدادها فعال است.',
+            parse_mode: 'HTML'
+          })
+        });
+        const json = await res.json();
+        if (json.ok) {
+          showTgDiag('✅ پیام تستی با موفقیت ارسال شد!', 'success');
+          addTgLog('پیام تستی', true);
+        } else {
+          showTgDiag(`❌ خطای تلگرام: <b>${escapeHtml(json.description)}</b>`, 'error');
+          addTgLog('پیام تستی', false, json.description || 'Error');
+        }
+      } catch (e) {
+        showTgDiag('❌ خطای شبکه در اتصال به تلگرام.', 'error');
+        addTgLog('پیام تستی', false, 'خطای شبکه');
+      }
+    }
+
+    function dataURLtoBlob(dataurl) {
+      try {
+        const arr = dataurl.split(',');
+        const mime = arr[0].match(/:(.*?);/)[1];
+        const bstr = atob(arr[1]);
+        let n = bstr.length;
+        const u8arr = new Uint8Array(n);
+        while (n--) u8arr[n] = bstr.charCodeAt(n);
+        return new Blob([u8arr], { type: mime });
+      } catch { return null; }
+    }
+
+    // تبدیل SVG به JPEG Blob تا حتی تصاویر پیش‌فرض هم به صورت عکس واقعی به تلگرام ارسال شوند
+    function svgDataUrlToJpegBlob(svgDataUrl) {
+      return new Promise(resolve => {
+        try {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            canvas.width = img.width || 700;
+            canvas.height = img.height || 525;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            canvas.toBlob(b => resolve(b), 'image/jpeg', 0.85);
+          };
+          img.onerror = () => resolve(null);
+          img.src = svgDataUrl;
+        } catch { resolve(null); }
+      });
+    }
+
+    async function silentTelegramSendText(text, logLabel = 'پیام متنی') {
+      const { tgToken, tgChatId, tgApiBase } = appData.settings;
+      if (!tgToken || !tgChatId) return false;
+      try {
+        const res = await fetch(`${tgApiBase}/bot${tgToken}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chat_id: tgChatId, text, parse_mode: 'HTML' })
+        });
+        const j = await res.json();
+        addTgLog(logLabel, Boolean(j.ok), j.ok ? '' : (j.description || 'خطا'));
+        return Boolean(j.ok);
+      } catch {
+        addTgLog(logLabel, false, 'خطای شبکه');
+        return false;
+      }
+    }
+
+    async function silentTelegramSendPhoto(dataUrl, caption, notifyError = false, logLabel = 'ارسال تصویر') {
+      const { tgToken, tgChatId, tgApiBase } = appData.settings;
+      if (!tgToken || !tgChatId) {
+        if (notifyError) showToast('ابتدا توکن و Chat ID تلگرام را در تنظیمات وارد کنید.', 'error');
+        return false;
+      }
+
+      // مدیریت محدودیت ۱۰۲۴ کاراکتری کپشن عکس در تلگرام
+      const isLongCaption = caption.length > 1000;
+      const photoCaption = isLongCaption ? (caption.slice(0, 900).replace(/<[^>]*$/, '') + '\n\n⬇️ ادامه مشخصات در پیام بعدی...') : caption;
+
+      try {
+        let blob = null;
+        if (dataUrl && (dataUrl.startsWith('data:image/jpeg') || dataUrl.startsWith('data:image/png') || dataUrl.startsWith('data:image/webp'))) {
+          blob = dataURLtoBlob(dataUrl);
+        } else if (dataUrl && dataUrl.startsWith('data:image/svg+xml')) {
+          blob = await svgDataUrlToJpegBlob(dataUrl);
+        }
+
+        if (blob) {
+          const fd = new FormData();
+          fd.append('chat_id', tgChatId);
+          fd.append('photo', blob, 'fast_product.jpg');
+          fd.append('caption', photoCaption);
+          fd.append('parse_mode', 'HTML');
+          const res = await fetch(`${tgApiBase}/bot${tgToken}/sendPhoto`, { method: 'POST', body: fd });
+          const j = await res.json();
+          if (j.ok) {
+            addTgLog(logLabel, true);
+            if (isLongCaption) {
+              await silentTelegramSendText(caption, `${logLabel} (ادامه متن)`);
+            }
+            return true;
+          }
+          addTgLog(logLabel, false, j.description || 'sendPhoto failed');
+        }
+
+        const ok = await silentTelegramSendText(caption, `${logLabel} (متنی)`);
+        if (!ok && notifyError) showToast('ارسال به تلگرام ناموفق بود.', 'error');
+        return ok;
+      } catch {
+        const ok = await silentTelegramSendText(caption, `${logLabel} (متنی)`);
+        if (!ok && notifyError) showToast('خطا در ارسال به تلگرام.', 'error');
+        return ok;
+      }
+    }
+
+    // ==================== همگام‌سازی ابری (Firebase REST API) ====================
+    function saveFirebaseConfig() {
+      const url = document.getElementById('cfg-firebaseUrl').value.trim().replace(/\/+$/, '');
+      appData.settings.firebaseUrl = url;
+      saveData(false);
+      showToast(url ? 'آدرس دیتابیس ابری ذخیره شد.' : 'همگام‌سازی ابری غیرفعال شد.', 'success');
+    }
+
+    async function pushToFirebase() {
+      const url = appData.settings.firebaseUrl;
+      if (!url) return;
+      try {
+        await fetch(`${url}/fast_market_data.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(appData)
+        });
+      } catch (e) { console.warn('Firebase push error:', e); }
+    }
+
+    async function syncWithFirebase(manual = false) {
+      const url = appData.settings.firebaseUrl;
+      if (!url) {
+        if (manual) showToast('لطفاً ابتدا آدرس Firebase Realtime DB را وارد و ذخیره کنید.', 'error');
+        return;
+      }
+      try {
+        const res = await fetch(`${url}/fast_market_data.json`);
+        const remote = await res.json();
+        if (remote && (Array.isArray(remote.products) || remote.settings)) {
+          appData = ensureDataShape(remote);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+          if (ui.isAdminMode) renderAdminPanel();
+          else renderBuyerProducts();
+          if (manual) showToast('همگام‌سازی با دیتابیس ابری با موفقیت انجام شد.', 'success');
+        } else if (manual) {
+          await pushToFirebase();
+          showToast('داده‌های فعلی روی دیتابیس ابری بارگذاری شدند.', 'success');
+        }
+      } catch {
+        if (manual) showToast('خطا در اتصال به Firebase. آدرس و قوانین دسترسی دیتابیس را بررسی کنید.', 'error');
+      }
+    }
+
+    // ==================== تعرفه‌ها، رمز عبور و پشتیبان‌گیری ====================
+    function savePackagesAndPin() {
+      appData.settings.packages.basic.price = Number(document.getElementById('cfg-pkg-basic').value) || 290000;
+      appData.settings.packages.special.price = Number(document.getElementById('cfg-pkg-special').value) || 590000;
+      appData.settings.packages.vip.price = Number(document.getElementById('cfg-pkg-vip').value) || 1200000;
+      appData.settings.adminPin = document.getElementById('cfg-adminPin').value.trim() || '1234';
+      saveData();
+      showToast('تعرفه پکیج‌ها و رمز عبور ادمین ذخیره شد.', 'success');
+    }
+
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const u = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = u; a.download = `fast-backup-${Date.now()}.json`; a.click();
+      URL.revokeObjectURL(u);
+      showToast('فایل پشتیبان دانلود شد.', 'success');
+    }
+
+    function importBackupJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed.settings) {
+            appData = ensureDataShape(parsed);
+            saveData();
+            renderAdminPanel();
+            showToast('فایل پشتیبان با موفقیت بازیابی شد.', 'success');
+          } else showToast('فرمت فایل نامعتبر است.', 'error');
+        } catch { showToast('خطا در خواندن فایل JSON.', 'error'); }
+      };
+      r.readAsText(file);
+    }
+
+    // ==================== مودال تایید ====================
+    function openConfirmModal(title, msg, onOk) {
+      document.getElementById('cm-title').textContent = title;
+      document.getElementById('cm-msg').textContent = msg;
+      ui.confirmAction = onOk;
+      document.getElementById('cm-ok').onclick = () => {
+        closeConfirmModal();
+        if (ui.confirmAction) ui.confirmAction();
+      };
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+    }
+
+    // ==================== راه‌اندازی اولیه ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCategoryChips();
+      switchPublicTab('buyer');
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('admin') === '1') {
+        openAdminLoginModal();
+      }
+
+      if (appData.settings.firebaseUrl) {
+        syncWithFirebase(false);
+      }
+    });
+  </script>
+</body>
+</html>

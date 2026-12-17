@@ -212,10 +212,10 @@
               مشخصات و تصویر کالا
             </h2>
 
-            <!-- آپلود عکس با فشرده‌سازی خودکار -->
+            <!-- آپلود عکس با حفظ کامل ابعاد و کیفیت اصلی -->
             <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
               <label for="s-image-input" class="w-full sm:w-44 h-36 rounded-2xl border-2 border-dashed border-slate-300 hover:border-[#EF394E] bg-slate-50 hover:bg-rose-50/40 flex flex-col items-center justify-center cursor-pointer transition-colors overflow-hidden relative">
-                <img id="s-image-preview" class="hidden w-full h-full object-cover" alt="پیش‌نمایش" />
+                <img id="s-image-preview" class="hidden w-full h-full object-contain bg-slate-100" alt="پیش‌نمایش" />
                 <div id="s-image-placeholder" class="text-center p-3">
                   <div class="text-2xl mb-1">📷</div>
                   <span class="text-xs font-bold text-slate-700 block">آپلود تصویر کالا</span>
@@ -225,7 +225,7 @@
               <input type="file" id="s-image-input" accept="image/*" class="hidden" onchange="handleSellerImageUpload(event)" />
               <div class="text-xs text-slate-500 space-y-1">
                 <p id="s-image-status" class="font-semibold text-slate-700">هنوز تصویری انتخاب نشده است.</p>
-                <p>تصویر شما به صورت خودکار به سایز استاندارد (حداکثر ۹۰۰ پیکسل) بهینه‌سازی می‌شود.</p>
+                <p>تصویر شما دقیقاً با ابعاد، اندازه و کیفیت اصلی (بدون هیچ‌گونه تغییر یا فشرده‌سازی) ثبت و ارسال می‌شود.</p>
               </div>
             </div>
 
@@ -364,6 +364,31 @@
 
         <!-- زیرتب ۱ ادمین: مدیریت کالاها و ویرایشگر آمار زنده -->
         <div id="admin-pane-products" class="space-y-4">
+          <!-- نوار تنظیم درصد حاشیه سود سراسری و پیش‌فرض توسط ادمین -->
+          <div class="bg-white rounded-2xl border border-emerald-200 p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="space-y-0.5">
+              <h3 class="font-extrabold text-slate-900 text-xs sm:text-sm flex items-center gap-1.5">
+                <span>📈</span> تنظیم درصد حاشیه سود (سراسری / پیش‌فرض)
+              </h3>
+              <p class="text-[11px] text-slate-500 leading-relaxed">
+                درصد پیش‌فرض را برای کالاهای جدید مشخص کنید یا با یک کلیک روی <strong>همه کالاها</strong> اعمال کنید. همچنین برای هر کالا می‌توانید هنگام تأیید، درصد حاشیه سود اختصاصی تعیین کنید.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5">
+                <label for="adm-global-margin" class="text-xs font-bold text-slate-700 whitespace-nowrap">درصد سود:</label>
+                <input type="number" id="adm-global-margin" step="any" min="0" value="12" class="w-20 bg-white border border-slate-200 rounded-lg px-2 py-1 text-sm font-black text-center text-emerald-700 outline-none focus:border-emerald-500" />
+                <span class="text-xs font-black text-slate-500">٪</span>
+              </div>
+              <button type="button" onclick="saveDefaultMarginPercent(false)" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors">
+                💾 ذخیره پیش‌فرض
+              </button>
+              <button type="button" onclick="askApplyGlobalMarginToAll(false)" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition-colors">
+                ⚡ اعمال روی همه کالاها
+              </button>
+            </div>
+          </div>
+
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-2">
               <button onclick="setAdminProdFilter('all')" id="af-all" class="px-3.5 py-1.5 rounded-lg text-xs font-bold border">همه</button>
@@ -605,10 +630,10 @@
             </div>
           </div>
 
-          <!-- بخش ۳: تنظیمات پکیج‌های تبلیغاتی و رمز ادمین -->
+          <!-- بخش ۳: تنظیمات پکیج‌های تبلیغاتی، درصد حاشیه سود و رمز ادمین -->
           <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
-            <h3 class="font-bold text-slate-900 text-sm sm:text-base border-b border-slate-100 pb-3">💰 تنظیم تعرفه پکیج‌های تبلیغاتی و رمز عبور ادمین</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base border-b border-slate-100 pb-3">💰 تنظیم تعرفه پکیج‌های تبلیغاتی، حاشیه سود پیش‌فرض و رمز عبور ادمین</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">پکیج پایه (تومان)</label>
                 <input type="number" id="cfg-pkg-basic" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold outline-none focus:border-[#EF394E]" />
@@ -622,13 +647,20 @@
                 <input type="number" id="cfg-pkg-vip" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold outline-none focus:border-[#EF394E]" />
               </div>
               <div>
+                <label class="block text-xs font-semibold text-emerald-700 mb-1">درصد حاشیه سود پیش‌فرض (٪)</label>
+                <input type="number" step="any" min="0" id="cfg-default-margin" class="w-full rounded-xl border border-emerald-300 bg-emerald-50/40 px-3 py-2 text-sm font-black text-emerald-800 outline-none focus:border-emerald-500" />
+              </div>
+              <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">رمز ورود ادمین</label>
                 <input type="text" id="cfg-adminPin" dir="ltr" class="w-full text-right rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold outline-none focus:border-[#EF394E]" />
               </div>
             </div>
-            <div class="flex justify-end">
+            <div class="flex flex-wrap items-center justify-end gap-2">
+              <button type="button" onclick="askApplyGlobalMarginToAll(true)" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition-colors">
+                ⚡ اعمال این درصد سود روی همه کالاها
+              </button>
               <button onclick="savePackagesAndPin()" class="px-6 py-2.5 rounded-xl bg-[#EF394E] hover:bg-rose-600 text-white text-xs sm:text-sm font-bold transition-colors">
-                ذخیره تعرفه‌ها و رمز عبور
+                ذخیره تعرفه‌ها، سود و رمز عبور
               </button>
             </div>
           </div>
@@ -690,8 +722,8 @@
 
       <div class="p-5 space-y-5">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div class="rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 aspect-[4/3] relative">
-            <img id="md-img" class="w-full h-full object-cover" alt="تصویر کالا" />
+          <div class="rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 aspect-[4/3] relative flex items-center justify-center">
+            <img id="md-img" class="w-full h-full object-contain" alt="تصویر کالا" />
             <span id="md-tier-badge" class="hidden absolute top-3 right-3 px-2.5 py-1 rounded-lg text-[11px] font-bold shadow-sm"></span>
           </div>
           <div class="flex flex-col justify-between space-y-3">
@@ -791,7 +823,7 @@
         <input type="hidden" id="apm-id" />
         <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
           <label for="apm-image-input" class="w-full sm:w-36 h-28 rounded-xl border-2 border-dashed border-slate-300 hover:border-[#EF394E] bg-slate-50 flex flex-col items-center justify-center cursor-pointer overflow-hidden shrink-0">
-            <img id="apm-image-preview" class="hidden w-full h-full object-cover" alt="تصویر کالا" />
+            <img id="apm-image-preview" class="hidden w-full h-full object-contain bg-slate-100" alt="تصویر کالا" />
             <div id="apm-image-placeholder" class="text-center p-2">
               <div class="text-xl">📷</div>
               <span class="text-[10px] font-bold text-slate-600 block">تغییر / آپلود عکس</span>
@@ -829,13 +861,20 @@
               <option value="rejected">❌ رد شده</option>
             </select>
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">قیمت پایه فروشنده (تومان) *</label>
-            <input type="number" id="apm-basePrice" required min="0" step="any" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#EF394E]" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">قیمت نمایش در ویترین (تومان) *</label>
-            <input type="number" id="apm-publicPrice" required min="0" step="any" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#EF394E]" />
+          <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">قیمت پایه فروشنده (تومان) *</label>
+              <input type="number" id="apm-basePrice" required min="0" step="any" oninput="syncAdminModalPriceFromMargin()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#EF394E]" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-emerald-700 mb-1">درصد حاشیه سود (٪)</label>
+              <input type="number" id="apm-marginPercent" step="any" oninput="syncAdminModalPriceFromMargin()" class="w-full rounded-xl border border-emerald-300 bg-emerald-50/40 px-3 py-2 text-sm font-black text-emerald-800 outline-none focus:border-emerald-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">قیمت نمایش در ویترین (تومان) *</label>
+              <input type="number" id="apm-publicPrice" required min="0" step="any" oninput="syncAdminModalMarginFromPrice()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-[#EF394E]" />
+            </div>
+            <div id="apm-margin-preview" class="sm:col-span-3 text-[11px] font-bold text-emerald-700 -mt-1"></div>
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">جایگاه / نشان ویترین</label>
@@ -1046,6 +1085,7 @@
       return {
         settings: {
           adminPin: '1234',
+          defaultMarginPercent: 12,
           tgToken: '',
           tgChatId: '',
           tgApiBase: 'https://api.telegram.org',
@@ -1144,9 +1184,34 @@
       if (!d.settings) d.settings = seed.settings;
       if (!d.settings.packages) d.settings.packages = seed.settings.packages;
       if (!Array.isArray(d.settings.discountCodes)) d.settings.discountCodes = [];
+      if (d.settings.defaultMarginPercent === undefined || d.settings.defaultMarginPercent === null || isNaN(Number(d.settings.defaultMarginPercent))) {
+        d.settings.defaultMarginPercent = 12;
+      }
       d.settings.tgEvents = { ...DEFAULT_TG_EVENTS, ...(d.settings.tgEvents || {}) };
       if (!d.sellerProfile) d.sellerProfile = { shopName: '', managerName: '', phone: '', city: '' };
       return d;
+    }
+
+    function calcPublicPriceFromMargin(basePrice, marginPercent) {
+      const base = Number(basePrice) || 0;
+      const pct = Number(marginPercent) || 0;
+      const raw = base * (1 + pct / 100);
+      if (Number.isInteger(base) && base >= 1000) return Math.round(raw);
+      return Math.round(raw * 100) / 100;
+    }
+
+    function calcMarginPercentFromPrices(basePrice, publicPrice) {
+      const base = Number(basePrice) || 0;
+      const pub = Number(publicPrice) || 0;
+      if (base <= 0) return 0;
+      return Math.round(((pub - base) / base) * 10000) / 100;
+    }
+
+    function getProductMarginPercent(p) {
+      if (p && p.marginPercent !== undefined && p.marginPercent !== null && p.marginPercent !== '' && !isNaN(Number(p.marginPercent))) {
+        return Number(p.marginPercent);
+      }
+      return calcMarginPercentFromPrices(p?.basePrice, p?.publicPrice);
     }
 
     function loadLocalData() {
@@ -1247,6 +1312,7 @@
     function buildApprovedProductFullCaption(p) {
       const pkg = (appData.settings.packages[p.adPackage] || {}).name || 'پایه';
       const margin = (Number(p.publicPrice) || 0) - (Number(p.basePrice) || 0);
+      const marginPct = getProductMarginPercent(p);
       const discLine = p.discountCode
         ? `🎟️ کد تخفیف پکیج: <code>${escapeHtml(p.discountCode)}</code> (${p.discountPercent}٪ تخفیف - مبلغ نهایی: ${fmtNum(p.packageFinalPrice)} تومان)\n`
         : '';
@@ -1258,7 +1324,7 @@
         discLine +
         `💰 قیمت پایه فروشنده: ${fmtNum(p.basePrice)} تومان\n` +
         `🏷️ قیمت ویترین: <b>${fmtNum(p.publicPrice)} تومان</b>\n` +
-        `📈 حاشیه سود: ${fmtNum(margin)} تومان\n\n` +
+        `📈 حاشیه سود: ${fmtNum(margin)} تومان (${fmtNum(marginPct)}٪)\n\n` +
         `📝 <b>توضیحات کالا:</b>\n${escapeHtml(p.description)}\n\n` +
         `━━━━━━━━━━━━━━\n` +
         `🏪 <b>مشخصات فروشنده:</b>\n` +
@@ -1272,12 +1338,13 @@
     // ۳. نسخه کامل تایید سفارش توسط ادمین (عکس کالا + توضیحات + مشخصات کامل فروشنده + مشخصات خریدار)
     function buildConfirmedOrderFullCaption(order, p) {
       const margin = p ? ((Number(p.publicPrice) || 0) - (Number(p.basePrice) || 0)) : 0;
+      const marginPct = p ? getProductMarginPercent(p) : 0;
       const productPart = p
         ? (
             `🏷️ کالا: <b>${escapeHtml(p.title)}</b>\n` +
             `🔖 کد کالا: <code>${escapeHtml(p.id)}</code> | 📂 دسته: ${escapeHtml(p.category)}\n` +
             `💰 قیمت ویترین: <b>${fmtNum(p.publicPrice)} تومان</b>\n` +
-            `💵 قیمت پایه فروشنده: ${fmtNum(p.basePrice)} تومان (سود: ${fmtNum(margin)} تومان)\n` +
+            `💵 قیمت پایه فروشنده: ${fmtNum(p.basePrice)} تومان (سود: ${fmtNum(margin)} تومان - ${fmtNum(marginPct)}٪)\n` +
             `📝 توضیحات: ${escapeHtml(p.description)}\n\n` +
             `━━━━━━━━━━━━━━\n` +
             `🏪 <b>مشخصات فروشنده (تامین‌کننده):</b>\n` +
@@ -1817,23 +1884,24 @@
       renderAdPackages();
     }
 
-    function compressImageFile(file, callback) {
+    function formatFileSizeFa(bytes) {
+      if (!bytes) return '';
+      if (bytes >= 1048576) return (bytes / 1048576).toFixed(2) + ' مگابایت';
+      return Math.max(1, Math.round(bytes / 1024)) + ' کیلوبایت';
+    }
+
+    function readOriginalImageFile(file, callback) {
       const reader = new FileReader();
       reader.onload = ev => {
+        const originalDataUrl = ev.target.result;
         const img = new Image();
         img.onload = () => {
-          const max = 900;
-          let w = img.width, h = img.height;
-          if (w > max || h > max) {
-            if (w > h) { h = Math.round(h * max / w); w = max; }
-            else { w = Math.round(w * max / h); h = max; }
-          }
-          const canvas = document.createElement('canvas');
-          canvas.width = w; canvas.height = h;
-          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-          callback(canvas.toDataURL('image/jpeg', 0.75), w, h);
+          callback(originalDataUrl, img.naturalWidth || img.width, img.naturalHeight || img.height, file.size);
         };
-        img.src = ev.target.result;
+        img.onerror = () => {
+          callback(originalDataUrl, 0, 0, file.size);
+        };
+        img.src = originalDataUrl;
       };
       reader.readAsDataURL(file);
     }
@@ -1842,14 +1910,16 @@
       const file = e.target.files[0];
       if (!file) return;
       const status = document.getElementById('s-image-status');
-      status.textContent = 'در حال بهینه‌سازی تصویر...';
-      compressImageFile(file, (dataUrl, w, h) => {
+      status.textContent = 'در حال بارگذاری تصویر با ابعاد اصلی...';
+      readOriginalImageFile(file, (dataUrl, w, h, sizeBytes) => {
         ui.uploadedDataUrl = dataUrl;
         const prev = document.getElementById('s-image-preview');
         prev.src = dataUrl;
         prev.classList.remove('hidden');
         document.getElementById('s-image-placeholder').classList.add('hidden');
-        status.textContent = `تصویر آماده است (${w}×${h} پیکسل)`;
+        const dims = (w && h) ? `${w}×${h} پیکسل` : 'ابعاد اصلی';
+        const sz = formatFileSizeFa(sizeBytes);
+        status.textContent = `تصویر اصلی بدون تغییر آماده است (${dims}${sz ? ' - ' + sz : ''})`;
       });
     }
 
@@ -1877,12 +1947,14 @@
       const packageOriginalPrice = Number(selectedPkg.price) || 0;
       const packageFinalPrice = getDiscountedPrice(packageOriginalPrice);
 
+      const defaultMargin = Number(appData.settings.defaultMarginPercent ?? 12);
       const newProd = {
         id: 'FST-' + Math.floor(1000 + Math.random() * 9000),
         title: autoTitle,
         category: 'سایر',
         basePrice,
-        publicPrice: Math.round(basePrice * 1.12),
+        marginPercent: defaultMargin,
+        publicPrice: calcPublicPriceFromMargin(basePrice, defaultMargin),
         description: desc,
         image: ui.uploadedDataUrl,
         status: 'pending',
@@ -2007,7 +2079,61 @@
       document.getElementById('kpi-orders').textContent = fmtNum(newOrders);
       document.getElementById('kpi-comments').textContent = fmtNum(totalComments);
 
+      const globalMarginEl = document.getElementById('adm-global-margin');
+      if (globalMarginEl) globalMarginEl.value = appData.settings.defaultMarginPercent ?? 12;
+
       switchAdminSubTab(ui.adminSubTab);
+    }
+
+    function saveDefaultMarginPercent(fromSettings = false) {
+      const inp = document.getElementById(fromSettings ? 'cfg-default-margin' : 'adm-global-margin');
+      const pct = Number(toEnglishDigits(inp ? inp.value : ''));
+      if (isNaN(pct) || pct < 0) {
+        showToast('لطفاً یک عدد معتبر (۰ یا بیشتر) برای درصد حاشیه سود وارد کنید.', 'error');
+        return;
+      }
+      appData.settings.defaultMarginPercent = pct;
+      const el1 = document.getElementById('adm-global-margin');
+      const el2 = document.getElementById('cfg-default-margin');
+      if (el1) el1.value = pct;
+      if (el2) el2.value = pct;
+      saveData();
+      showToast(`درصد حاشیه سود پیش‌فرض روی ${fmtNum(pct)}٪ ذخیره شد.`, 'success');
+    }
+
+    function askApplyGlobalMarginToAll(fromSettings = false) {
+      const inp = document.getElementById(fromSettings ? 'cfg-default-margin' : 'adm-global-margin');
+      const pct = Number(toEnglishDigits(inp ? inp.value : ''));
+      if (isNaN(pct) || pct < 0) {
+        showToast('لطفاً یک عدد معتبر (۰ یا بیشتر) برای درصد حاشیه سود وارد کنید.', 'error');
+        return;
+      }
+      openConfirmModal(
+        'اعمال درصد حاشیه سود روی همه کالاها',
+        `آیا مطمئن هستید که درصد حاشیه سود ${fmtNum(pct)}٪ روی تمام ${fmtNum(appData.products.length)} کالای موجود اعمال شود و قیمت ویترین همه آن‌ها بر اساس قیمت پایه فروشنده مجدداً محاسبه گردد؟`,
+        () => {
+          appData.settings.defaultMarginPercent = pct;
+          appData.products.forEach(p => {
+            p.marginPercent = pct;
+            p.publicPrice = calcPublicPriceFromMargin(p.basePrice, pct);
+          });
+          const el1 = document.getElementById('adm-global-margin');
+          const el2 = document.getElementById('cfg-default-margin');
+          if (el1) el1.value = pct;
+          if (el2) el2.value = pct;
+          saveData();
+          renderAdminPanel();
+          showToast(`درصد حاشیه سود ${fmtNum(pct)}٪ روی تمام کالاها اعمال و ذخیره شد!`, 'success');
+          if (isTgEventOn('adminLogs')) {
+            silentTelegramSendText(
+              `📈 <b>اعمال سراسری درصد حاشیه سود</b>\n` +
+              `📊 درصد جدید: <b>${fmtNum(pct)}٪</b>\n` +
+              `📦 تعداد کالاهای به‌روزرسانی‌شده: ${fmtNum(appData.products.length)} | 🕒 ${nowFaTime()}`,
+              'اعمال سراسری حاشیه سود'
+            );
+          }
+        }
+      );
     }
 
     function switchAdminSubTab(tab) {
@@ -2056,6 +2182,7 @@
       box.innerHTML = list.map(p => {
         const pkgName = (appData.settings.packages[p.adPackage] || {}).name || 'پایه';
         const margin = (p.publicPrice || 0) - (p.basePrice || 0);
+        const marginPct = getProductMarginPercent(p);
         const cmtCount = appData.comments.filter(c => c.productId === p.id).length;
         return `
         <div class="bg-white rounded-2xl border ${p.status === 'pending' ? 'border-amber-300 ring-1 ring-amber-100' : 'border-slate-200'} shadow-sm p-4 sm:p-5 space-y-4">
@@ -2090,11 +2217,19 @@
                 </div>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div>
+                  <label class="block text-[11px] font-semibold text-emerald-700 mb-1">درصد حاشیه سود (٪)</label>
+                  <div class="relative">
+                    <input type="number" step="any" id="adm-margin-pct-${p.id}" value="${marginPct}" oninput="updatePriceFromMarginPercent('${p.id}', ${p.basePrice})" class="w-full rounded-xl border border-emerald-300 bg-emerald-50/40 pl-7 pr-3 py-2 text-xs sm:text-sm font-black text-emerald-800 outline-none focus:border-emerald-500" />
+                    <span class="absolute left-2.5 top-2 text-xs font-black text-emerald-600 pointer-events-none">٪</span>
+                  </div>
+                  <div class="text-[10px] text-slate-400 mt-1">پایه فروشنده: ${fmtNum(p.basePrice)} ت</div>
+                </div>
                 <div>
                   <label class="block text-[11px] font-semibold text-slate-500 mb-1">قیمت نمایش در ویترین (تومان)</label>
                   <input type="number" step="any" id="adm-price-${p.id}" value="${p.publicPrice}" oninput="updateAdminMargin('${p.id}', ${p.basePrice})" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-bold outline-none focus:border-[#EF394E]" />
-                  <div id="adm-margin-${p.id}" class="text-[11px] mt-1 font-bold ${margin >= 0 ? 'text-emerald-600' : 'text-rose-600'}">حاشیه سود: ${fmtNum(margin)} تومان</div>
+                  <div id="adm-margin-${p.id}" class="text-[11px] mt-1 font-bold ${margin >= 0 ? 'text-emerald-600' : 'text-rose-600'}">حاشیه سود: ${fmtNum(margin)} تومان (${fmtNum(marginPct)}٪)</div>
                 </div>
                 <div>
                   <label class="block text-[11px] font-semibold text-slate-500 mb-1">وضعیت انتشار</label>
@@ -2165,27 +2300,60 @@
       el.value = (Number(el.value) || 0) + delta;
     }
 
-    function updateAdminMargin(id, basePrice) {
-      const pub = Number(document.getElementById(`adm-price-${id}`).value) || 0;
+    function updatePriceFromMarginPercent(id, basePrice) {
+      const pctInput = document.getElementById(`adm-margin-pct-${id}`);
+      const priceInput = document.getElementById(`adm-price-${id}`);
+      const pct = Number(toEnglishDigits(pctInput.value)) || 0;
+      const pub = calcPublicPriceFromMargin(basePrice, pct);
+      if (priceInput) priceInput.value = pub;
       const diff = pub - basePrice;
       const el = document.getElementById(`adm-margin-${id}`);
-      el.textContent = `حاشیه سود: ${fmtNum(diff)} تومان`;
-      el.className = `text-[11px] mt-1 font-bold ${diff >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
+      if (el) {
+        el.textContent = `حاشیه سود: ${fmtNum(diff)} تومان (${fmtNum(pct)}٪)`;
+        el.className = `text-[11px] mt-1 font-bold ${diff >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
+      }
     }
 
-    // دکمه سریع تایید کالا و ارسال گزارش کامل (عکس + توضیحات + مشخصات فروشنده) به تلگرام
+    function updateAdminMargin(id, basePrice) {
+      const pub = Number(toEnglishDigits(document.getElementById(`adm-price-${id}`).value)) || 0;
+      const diff = pub - basePrice;
+      const pct = calcMarginPercentFromPrices(basePrice, pub);
+      const pctInput = document.getElementById(`adm-margin-pct-${id}`);
+      if (pctInput) pctInput.value = pct;
+      const el = document.getElementById(`adm-margin-${id}`);
+      if (el) {
+        el.textContent = `حاشیه سود: ${fmtNum(diff)} تومان (${fmtNum(pct)}٪)`;
+        el.className = `text-[11px] mt-1 font-bold ${diff >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
+      }
+    }
+
+    // دکمه سریع تایید کالا و ارسال گزارش کامل (عکس + توضیحات + مشخصات فروشنده و درصد حاشیه سود) به تلگرام
     async function approveProductAndNotify(id) {
       const p = appData.products.find(x => x.id === id);
       if (!p) return;
       const priceInput = document.getElementById(`adm-price-${id}`);
-      if (priceInput) p.publicPrice = Number(priceInput.value) || p.publicPrice;
+      const pctInput = document.getElementById(`adm-margin-pct-${id}`);
+      const tierInput = document.getElementById(`adm-tier-${id}`);
+      const noteInput = document.getElementById(`adm-note-${id}`);
+      if (priceInput) {
+        const val = Number(toEnglishDigits(priceInput.value));
+        if (!isNaN(val) && val >= 0) p.publicPrice = val;
+      }
+      if (pctInput && pctInput.value !== '') {
+        const pctVal = Number(toEnglishDigits(pctInput.value));
+        if (!isNaN(pctVal)) p.marginPercent = pctVal;
+      } else {
+        p.marginPercent = calcMarginPercentFromPrices(p.basePrice, p.publicPrice);
+      }
+      if (tierInput) p.tier = tierInput.value;
+      if (noteInput && noteInput.value.trim()) p.campaignNote = noteInput.value.trim();
       p.status = 'published';
       if (!p.campaignNote || p.campaignNote.includes('در صف بررسی')) {
         p.campaignNote = 'تایید و منتشر شده در شبکه تبلیغات دیجیتال فست';
       }
       saveData();
       renderAdminPanel();
-      showToast('کالا تایید و منتشر شد! گزارش کامل در حال ارسال به تلگرام است...', 'success');
+      showToast(`کالا با حاشیه سود ${fmtNum(p.marginPercent)}٪ تایید و منتشر شد! گزارش کامل در حال ارسال به تلگرام است...`, 'success');
 
       if (isTgEventOn('productApprovedFull')) {
         const ok = await silentTelegramSendPhoto(p.image, buildApprovedProductFullCaption(p), true, 'تایید کالا (نسخه کامل با فروشنده)');
@@ -2198,7 +2366,11 @@
       if (!p) return;
       const prevStatus = p.status;
       if (!p.stats) p.stats = { views: 0, likes: 0, inquiries: 0 };
-      p.publicPrice = Number(document.getElementById(`adm-price-${id}`).value) || p.basePrice;
+      const pubVal = Number(toEnglishDigits(document.getElementById(`adm-price-${id}`).value));
+      p.publicPrice = !isNaN(pubVal) ? pubVal : p.basePrice;
+      const pctInput = document.getElementById(`adm-margin-pct-${id}`);
+      const pctVal = pctInput && pctInput.value !== '' ? Number(toEnglishDigits(pctInput.value)) : calcMarginPercentFromPrices(p.basePrice, p.publicPrice);
+      p.marginPercent = !isNaN(pctVal) ? pctVal : calcMarginPercentFromPrices(p.basePrice, p.publicPrice);
       p.status = document.getElementById(`adm-status-${id}`).value;
       p.tier = document.getElementById(`adm-tier-${id}`).value;
       p.stats.views = Math.max(0, Number(document.getElementById(`adm-views-${id}`).value) || 0);
@@ -2241,7 +2413,9 @@
         document.getElementById('apm-category').value = p.category;
         document.getElementById('apm-status').value = p.status;
         document.getElementById('apm-basePrice').value = p.basePrice;
+        document.getElementById('apm-marginPercent').value = getProductMarginPercent(p);
         document.getElementById('apm-publicPrice').value = p.publicPrice;
+        updateAdminModalMarginPreview();
         document.getElementById('apm-tier').value = p.tier || 'basic';
         document.getElementById('apm-adPackage').value = p.adPackage || 'basic';
         document.getElementById('apm-desc').value = p.description;
@@ -2260,7 +2434,9 @@
         document.getElementById('apm-heading').textContent = 'افزودن کالای جدید توسط ادمین';
         document.getElementById('apm-id').value = '';
         document.getElementById('apm-status').value = 'published';
-        document.getElementById('apm-image-status').textContent = 'تصویر اختیاری است؛ در صورت خالی بودن، تصویر پیش‌فرض ساخته می‌شود.';
+        document.getElementById('apm-marginPercent').value = appData.settings.defaultMarginPercent ?? 12;
+        updateAdminModalMarginPreview();
+        document.getElementById('apm-image-status').textContent = 'تصویر اختیاری است و با ابعاد و کیفیت اصلی بدون تغییر ثبت می‌شود.';
       }
       document.getElementById('admin-product-modal').classList.remove('hidden');
     }
@@ -2269,16 +2445,51 @@
       document.getElementById('admin-product-modal').classList.add('hidden');
     }
 
+    function updateAdminModalMarginPreview() {
+      const base = Number(document.getElementById('apm-basePrice')?.value) || 0;
+      const pub = Number(document.getElementById('apm-publicPrice')?.value) || 0;
+      const pct = Number(document.getElementById('apm-marginPercent')?.value) || 0;
+      const el = document.getElementById('apm-margin-preview');
+      if (!el) return;
+      if (base > 0 || pub > 0) {
+        const diff = pub - base;
+        el.textContent = `سود خالص این کالا: ${fmtNum(diff)} تومان (${fmtNum(pct)}٪)`;
+        el.className = `sm:col-span-3 text-[11px] font-bold -mt-1 ${diff >= 0 ? 'text-emerald-700' : 'text-rose-600'}`;
+      } else {
+        el.textContent = '';
+      }
+    }
+
+    function syncAdminModalPriceFromMargin() {
+      const base = Number(document.getElementById('apm-basePrice').value) || 0;
+      const pct = Number(document.getElementById('apm-marginPercent').value) || 0;
+      if (base > 0) {
+        document.getElementById('apm-publicPrice').value = calcPublicPriceFromMargin(base, pct);
+      }
+      updateAdminModalMarginPreview();
+    }
+
+    function syncAdminModalMarginFromPrice() {
+      const base = Number(document.getElementById('apm-basePrice').value) || 0;
+      const pub = Number(document.getElementById('apm-publicPrice').value) || 0;
+      if (base > 0) {
+        document.getElementById('apm-marginPercent').value = calcMarginPercentFromPrices(base, pub);
+      }
+      updateAdminModalMarginPreview();
+    }
+
     function handleAdminImageUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
-      compressImageFile(file, (dataUrl, w, h) => {
+      readOriginalImageFile(file, (dataUrl, w, h, sizeBytes) => {
         ui.adminUploadedDataUrl = dataUrl;
         const prev = document.getElementById('apm-image-preview');
         prev.src = dataUrl;
         prev.classList.remove('hidden');
         document.getElementById('apm-image-placeholder').classList.add('hidden');
-        document.getElementById('apm-image-status').textContent = `تصویر جدید آماده شد (${w}×${h})`;
+        const dims = (w && h) ? `${w}×${h}` : 'ابعاد اصلی';
+        const sz = formatFileSizeFa(sizeBytes);
+        document.getElementById('apm-image-status').textContent = `تصویر اصلی بدون تغییر آماده شد (${dims}${sz ? ' - ' + sz : ''})`;
       });
     }
 
@@ -2304,6 +2515,8 @@
         p.status = newStatus;
         p.basePrice = Number(document.getElementById('apm-basePrice').value) || 0;
         p.publicPrice = Number(document.getElementById('apm-publicPrice').value) || 0;
+        const apmPctEdit = document.getElementById('apm-marginPercent').value;
+        p.marginPercent = apmPctEdit !== '' && !isNaN(Number(apmPctEdit)) ? Number(apmPctEdit) : calcMarginPercentFromPrices(p.basePrice, p.publicPrice);
         p.tier = document.getElementById('apm-tier').value;
         p.adPackage = document.getElementById('apm-adPackage').value;
         p.description = document.getElementById('apm-desc').value.trim();
@@ -2316,12 +2529,17 @@
           silentTelegramSendPhoto(p.image, buildApprovedProductFullCaption(p), false, 'تایید کالا از ویرایشگر');
         }
       } else {
+        const modalBase = Number(document.getElementById('apm-basePrice').value) || 0;
+        const modalPub = Number(document.getElementById('apm-publicPrice').value) || 0;
+        const apmPctNew = document.getElementById('apm-marginPercent').value;
+        const modalPct = apmPctNew !== '' && !isNaN(Number(apmPctNew)) ? Number(apmPctNew) : calcMarginPercentFromPrices(modalBase, modalPub);
         const newProd = {
           id: 'FST-' + Math.floor(1000 + Math.random() * 9000),
           title,
           category,
-          basePrice: Number(document.getElementById('apm-basePrice').value) || 0,
-          publicPrice: Number(document.getElementById('apm-publicPrice').value) || 0,
+          basePrice: modalBase,
+          marginPercent: modalPct,
+          publicPrice: modalPub,
           description: document.getElementById('apm-desc').value.trim(),
           image: ui.adminUploadedDataUrl || makeSvgImg(title.slice(0, 22), '#0f172a', '#EF394E', '📦'),
           status: newStatus,
@@ -2809,6 +3027,8 @@
       document.getElementById('cfg-pkg-basic').value = s.packages.basic.price;
       document.getElementById('cfg-pkg-special').value = s.packages.special.price;
       document.getElementById('cfg-pkg-vip').value = s.packages.vip.price;
+      const cfgMarginEl = document.getElementById('cfg-default-margin');
+      if (cfgMarginEl) cfgMarginEl.value = s.defaultMarginPercent ?? 12;
       document.getElementById('cfg-adminPin').value = s.adminPin;
 
       Object.keys(DEFAULT_TG_EVENTS).forEach(k => {
@@ -2999,16 +3219,31 @@
 
       try {
         let blob = null;
-        if (dataUrl && (dataUrl.startsWith('data:image/jpeg') || dataUrl.startsWith('data:image/png') || dataUrl.startsWith('data:image/webp'))) {
-          blob = dataURLtoBlob(dataUrl);
-        } else if (dataUrl && dataUrl.startsWith('data:image/svg+xml')) {
+        let filename = 'fast_product.jpg';
+        if (dataUrl && dataUrl.startsWith('data:image/svg+xml')) {
           blob = await svgDataUrlToJpegBlob(dataUrl);
+        } else if (dataUrl && dataUrl.startsWith('data:image/')) {
+          blob = dataURLtoBlob(dataUrl);
+          if (blob && blob.type) {
+            const extMap = {
+              'image/jpeg': 'jpg',
+              'image/jpg': 'jpg',
+              'image/png': 'png',
+              'image/webp': 'webp',
+              'image/gif': 'gif',
+              'image/bmp': 'bmp',
+              'image/avif': 'avif',
+              'image/heic': 'heic'
+            };
+            const ext = extMap[blob.type.toLowerCase()] || 'jpg';
+            filename = `fast_product.${ext}`;
+          }
         }
 
         if (blob) {
           const fd = new FormData();
           fd.append('chat_id', tgChatId);
-          fd.append('photo', blob, 'fast_product.jpg');
+          fd.append('photo', blob, filename);
           fd.append('caption', photoCaption);
           fd.append('parse_mode', 'HTML');
           const res = await fetch(`${tgApiBase}/bot${tgToken}/sendPhoto`, { method: 'POST', body: fd });
@@ -3020,7 +3255,22 @@
             }
             return true;
           }
-          addTgLog(logLabel, false, j.description || 'sendPhoto failed');
+          // در صورت محدودیت ابعاد یا حجم در sendPhoto، ارسال به صورت فایل اصلی بدون تغییر (sendDocument)
+          const fdDoc = new FormData();
+          fdDoc.append('chat_id', tgChatId);
+          fdDoc.append('document', blob, filename);
+          fdDoc.append('caption', photoCaption);
+          fdDoc.append('parse_mode', 'HTML');
+          const docRes = await fetch(`${tgApiBase}/bot${tgToken}/sendDocument`, { method: 'POST', body: fdDoc });
+          const docJson = await docRes.json();
+          if (docJson.ok) {
+            addTgLog(`${logLabel} (فایل اصلی)`, true);
+            if (isLongCaption) {
+              await silentTelegramSendText(caption, `${logLabel} (ادامه متن)`);
+            }
+            return true;
+          }
+          addTgLog(logLabel, false, docJson.description || j.description || 'sendPhoto/sendDocument failed');
         }
 
         const ok = await silentTelegramSendText(caption, `${logLabel} (متنی)`);
@@ -3082,9 +3332,15 @@
       appData.settings.packages.basic.price = Number(document.getElementById('cfg-pkg-basic').value) || 290000;
       appData.settings.packages.special.price = Number(document.getElementById('cfg-pkg-special').value) || 590000;
       appData.settings.packages.vip.price = Number(document.getElementById('cfg-pkg-vip').value) || 1200000;
+      const cfgMarginVal = Number(toEnglishDigits(document.getElementById('cfg-default-margin')?.value ?? '12'));
+      if (!isNaN(cfgMarginVal) && cfgMarginVal >= 0) {
+        appData.settings.defaultMarginPercent = cfgMarginVal;
+        const gm = document.getElementById('adm-global-margin');
+        if (gm) gm.value = cfgMarginVal;
+      }
       appData.settings.adminPin = document.getElementById('cfg-adminPin').value.trim() || '1234';
       saveData();
-      showToast('تعرفه پکیج‌ها و رمز عبور ادمین ذخیره شد.', 'success');
+      showToast('تعرفه پکیج‌ها، درصد حاشیه سود و رمز عبور ادمین ذخیره شد.', 'success');
     }
 
     function exportBackupJSON() {
